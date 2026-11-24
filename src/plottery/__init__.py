@@ -2625,7 +2625,15 @@ class GatherTypedCalls(TraverserVisitor):
         for i, (param_name, param_type, param_kind) in enumerate(zip(param_names, callee_type.arg_types, callee_type.arg_kinds)):
             if i < first_arg_offset or param_name is None:
                 continue
-            if param_kind in (mypy.nodes.ARG_STAR, mypy.nodes.ARG_STAR2):
+            if param_kind == mypy.nodes.ARG_STAR2:
+                # The frontend expands a **kwargs TypedDict into named args (arg_defaults_for_star2_arg),
+                # dropping items shadowed by an earlier param; offer links for those items too.
+                proper = mypy.types.get_proper_type(param_type)
+                if isinstance(proper, mypy.types.TypedDictType):
+                    prior_names = param_names[:i]
+                    params.extend((item_name, item_type) for item_name, item_type in proper.items.items() if item_name not in prior_names)
+                continue
+            if param_kind == mypy.nodes.ARG_STAR:
                 continue
             params.append((param_name, param_type))
 
@@ -2679,6 +2687,10 @@ def add_link_suggestions(calls, link_meta):
             continue
         suggestions_by_arg_name = {}
         for param_name, param_type in meta["params"]:
+            # Every literal fits an `object`/Any param (e.g. TextProps' label), so links there are noise.
+            proper_param_type = mypy.types.get_proper_type(param_type)
+            if isinstance(proper_param_type, mypy.types.AnyType) or (isinstance(proper_param_type, mypy.types.Instance) and proper_param_type.type.fullname == "builtins.object"):
+                continue
             suggestions = []
             for other_meta in link_meta:
                 if other_meta is meta or not other_meta["is_rendered"]:
