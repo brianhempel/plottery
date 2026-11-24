@@ -29,8 +29,8 @@ export type ProviderMeta = {
   efforts: string[];                   // selectable reasoning_effort values ("" = provider default); empty = no effort control
   default_effort: string;
   custom_effort: boolean;              // if true, effort is a typable combobox rather than a fixed dropdown
-  // 'max_tokens' is rejected by newer OpenAI models while Mercury ignores
-  // 'max_completion_tokens'; reasoning models burn ~16 tokens before emitting anything and
+  // 'max_tokens' is rejected by newer OpenAI models while Mercury 2 ignored
+  // 'max_completion_tokens' (Mercury 3 takes either); reasoning models burn ~16 tokens before emitting anything and
   // 400 on a cap they can't finish under, so their warmup cap can't be lower.
   warmup_cap_param: string;
   warmup_cap: number;
@@ -136,9 +136,9 @@ export function llm_config_constants(): {
     default_url: "https://api.inceptionlabs.ai/v1/chat/completions",
     custom_endpoint: false,
     // diffusion LLM: ~300-600ms per request, ~2x faster than warmed gpt-4o
-    models: ["mercury-2"],
-    default_model: "mercury-2",
-    // 'instant' seems to miss simple things; 'low' costs ~150ms more but is smarter.
+    models: ["mercury-3"],
+    default_model: "mercury-3",
+    // On Mercury 2, 'instant' seemed to miss simple things; 'low' cost ~150ms more but was smarter.
     efforts: ["", "instant", "low", "medium", "high"],
     default_effort: "low",
     custom_effort: false,
@@ -211,7 +211,7 @@ export function get_llm_config(): LLMConfig {
   };
 }
 
-// Older shapes of the stored config, newest first:
+// Older shapes of the stored config, newest first (plus retired model names, at the end):
 //   - one flat model/effort/endpoint for the selected provider, plus an api_keys map
 //   - no config at all; the OpenAI key sat in its own localStorage slot
 // Both only fill gaps, so a real per-provider setting always wins.
@@ -231,6 +231,10 @@ function migrate_old_config_shapes(by_provider: { [provider: string]: LLMProvide
 
   const legacy_openai_key = window.localStorage.getItem("OPENAI_API_KEY");
   if (legacy_openai_key && !by_provider.openai.api_key) by_provider.openai.api_key = legacy_openai_key;
+
+  // Mercury 2 and 2.5 were retired (closed to new signups Oct 19, 2026; gone Nov 15, 2026),
+  // and a saved config pins whatever model was the default when it was saved.
+  if (["mercury-2", "mercury-2.5"].includes(by_provider.inception.model)) by_provider.inception.model = "mercury-3";
 }
 
 export function save_llm_config(config: LLMConfig): void {
@@ -279,7 +283,6 @@ function openai_style(url: string, model: string, effort: string, warmup_cap_par
       ...(is_warmup && warmup_cap_param ? { [warmup_cap_param]: warmup_cap } : {}),
     }),
     reply_from: (response) => response['choices'][0]['message']['content'],
-    // Inception doesn't report cached tokens (undefined is expected there).
     usage_summary: (response) => {
       const usage = response['usage'];
       return `cached ${usage?.['prompt_tokens_details']?.['cached_tokens']} of ${usage?.['prompt_tokens']} prompt; ${usage?.['completion_tokens']} completion`;
