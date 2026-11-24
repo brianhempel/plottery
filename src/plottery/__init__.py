@@ -233,7 +233,6 @@ def llm_api_keys_json():
         # A Bedrock API key (bearer token), not an AWS access key/secret — we don't sign SigV4.
         'bedrock':    os.getenv('AWS_BEARER_TOKEN_BEDROCK', ''),
         'openrouter': os.getenv('OPENROUTER_API_KEY', ''),
-        'inception':  os.getenv('INCEPTION_API_KEY', ''),
         'cerebras':   os.getenv('CEREBRAS_API_KEY', ''),
     })
 

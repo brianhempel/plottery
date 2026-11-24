@@ -29,8 +29,8 @@ export type ProviderMeta = {
   efforts: string[];                   // selectable reasoning_effort values ("" = provider default); empty = no effort control
   default_effort: string;
   custom_effort: boolean;              // if true, effort is a typable combobox rather than a fixed dropdown
-  // 'max_tokens' is rejected by newer OpenAI models while Mercury 2 ignored
-  // 'max_completion_tokens' (Mercury 3 takes either); reasoning models burn ~16 tokens before emitting anything and
+  // 'max_tokens' is rejected by newer OpenAI models, though other APIs may only take
+  // 'max_tokens'; reasoning models burn ~16 tokens before emitting anything and
   // 400 on a cap they can't finish under, so their warmup cap can't be lower.
   warmup_cap_param: string;
   warmup_cap: number;
@@ -53,8 +53,11 @@ export function llm_config_constants(): {
     style: "openai",
     default_url: "https://api.openai.com/v1/chat/completions",
     custom_endpoint: false,
-    // gpt-4o and luna are both ~1s warmed; gpt-4o has no reasoning overhead.
-    models: ["gpt-4o", "gpt-5.6-luna", "gpt-5.2", "gpt-5.4-nano"],
+    // Median end-to-end latency on a ~9k-token warmed prompt (Nov 2026): gpt-4o 0.94s,
+    // gpt-5.4-mini 0.99s (effort none), gpt-4.1 1.09s, gpt-6-luna 1.33s, gpt-6.2-sol 1.85s
+    // (low is its minimum). gpt-5.6-luna was as fast but sometimes reformatted SEARCH lines
+    // so they no longer matched the cell.
+    models: ["gpt-4o", "gpt-5.4-mini", "gpt-4.1", "gpt-6-luna", "gpt-6.2-sol"],
     default_model: "gpt-4o",
     // gpt-4o rejects reasoning_effort, so the default is "(none)". NOTE effort is part of
     // luna's prompt-cache key, so warm and real requests must agree on it (they do; every
@@ -63,18 +66,23 @@ export function llm_config_constants(): {
     default_effort: "",
     custom_effort: false,
     warmup_cap_param: "max_completion_tokens",
-    warmup_cap: 16,
+    // gpt-6-luna reasons for up to ~150 tokens even on the warmup, and gpt-5.4-mini at 'low'
+    // intermittently 400s ("Could not finish the message") under a 16-token cap.
+    warmup_cap: 256,
   },
   anthropic: {
     label: "Anthropic",
     style: "anthropic",
     default_url: "https://api.anthropic.com/v1/messages",
     custom_endpoint: false,
-    // Raw Anthropic Messages API. Haiku ~700-2200ms warmed (median ~900ms), no thinking by default.
-    models: ["claude-haiku-4-5", "claude-sonnet-5", "claude-opus-4-8"],
+    // Raw Anthropic Messages API. Median end-to-end latency on a ~11-13k-token warmed prompt
+    // (Nov 2026): haiku-4-5 1.04s (no thinking), sonnet-5-5 1.21s, haiku-5-5 1.28s,
+    // opus-5-5 1.68s (all at effort low). Haiku 5.5 thinks by default, even at low effort.
+    models: ["claude-haiku-4-5", "claude-sonnet-5-5", "claude-haiku-5-5", "claude-opus-5-5"],
     default_model: "claude-haiku-4-5",
-    efforts: [], // no reasoning_effort knob on the Messages API
-    default_effort: "",
+    // Sent as output_config.effort, except to models that reject it (anthropic_takes_effort).
+    efforts: ["", "low", "medium", "high"],
+    default_effort: "low",
     custom_effort: false,
     warmup_cap_param: "",
     warmup_cap: 0,
@@ -109,7 +117,7 @@ export function llm_config_constants(): {
     style: "openai",
     default_url: "https://bedrock-mantle.us-east-1.api.aws/v1/chat/completions",
     custom_endpoint: true,
-    models: ["openai.gpt-oss-120b", "openai.gpt-oss-20b", "us.anthropic.claude-sonnet-4-6"],
+    models: ["openai.gpt-oss-120b", "us.anthropic.claude-sonnet-4-6"],
     default_model: "openai.gpt-oss-120b",
     efforts: ["", "low", "medium", "high"],
     default_effort: "",
@@ -122,7 +130,7 @@ export function llm_config_constants(): {
     style: "openai",
     default_url: "https://openrouter.ai/api/v1/chat/completions",
     custom_endpoint: false,
-    models: ["openai/gpt-4o", "anthropic/claude-haiku-4.5", "google/gemini-2.5-flash", "inception/mercury-coder"],
+    models: ["openai/gpt-4o", "anthropic/claude-haiku-4.5", "google/gemini-2.5-flash"],
     default_model: "openai/gpt-4o",
     efforts: ["", "minimal", "low", "medium", "high"],
     default_effort: "",
@@ -130,29 +138,13 @@ export function llm_config_constants(): {
     warmup_cap_param: "max_completion_tokens",
     warmup_cap: 16,
   },
-  inception: {
-    label: "Inception",
-    style: "openai",
-    default_url: "https://api.inceptionlabs.ai/v1/chat/completions",
-    custom_endpoint: false,
-    // diffusion LLM: ~300-600ms per request, ~2x faster than warmed gpt-4o
-    models: ["mercury-3"],
-    default_model: "mercury-3",
-    // On Mercury 2, 'instant' seemed to miss simple things; 'low' cost ~150ms more but was smarter.
-    efforts: ["", "instant", "low", "medium", "high"],
-    default_effort: "low",
-    custom_effort: false,
-    warmup_cap_param: "max_tokens",
-    warmup_cap: 1,
-  },
   cerebras: {
     label: "Cerebras",
     style: "openai",
     default_url: "https://api.cerebras.ai/v1/chat/completions",
     custom_endpoint: false,
-    // ~270-680ms warmed: Mercury-class speed from a 120B reasoning model
-    models: ["gpt-oss-120b"],
-    default_model: "gpt-oss-120b",
+    models: ["gpt-oss-120b", "qwen-3.8-27b"],
+    default_model: "gpt-oss-120b", // ~270-680ms warmed: fast for a 120B reasoning model
     efforts: ["low", "medium", "high"], // 'none' is rejected; only low/medium/high
     default_effort: "low",
     custom_effort: false,
@@ -211,7 +203,7 @@ export function get_llm_config(): LLMConfig {
   };
 }
 
-// Older shapes of the stored config, newest first (plus retired model names, at the end):
+// Older shapes of the stored config, newest first:
 //   - one flat model/effort/endpoint for the selected provider, plus an api_keys map
 //   - no config at all; the OpenAI key sat in its own localStorage slot
 // Both only fill gaps, so a real per-provider setting always wins.
@@ -231,10 +223,6 @@ function migrate_old_config_shapes(by_provider: { [provider: string]: LLMProvide
 
   const legacy_openai_key = window.localStorage.getItem("OPENAI_API_KEY");
   if (legacy_openai_key && !by_provider.openai.api_key) by_provider.openai.api_key = legacy_openai_key;
-
-  // Mercury 2 and 2.5 were retired (closed to new signups Oct 19, 2026; gone Nov 15, 2026),
-  // and a saved config pins whatever model was the default when it was saved.
-  if (["mercury-2", "mercury-2.5"].includes(by_provider.inception.model)) by_provider.inception.model = "mercury-3";
 }
 
 export function save_llm_config(config: LLMConfig): void {
@@ -290,8 +278,14 @@ function openai_style(url: string, model: string, effort: string, warmup_cap_par
   };
 }
 
+// Haiku 4.5 and Sonnet 4.5 400 on output_config.effort ("This model does not support the
+// effort parameter"); Sonnet 4.6, Opus 4.5, and everything newer accept it.
+function anthropic_takes_effort(model: string): boolean {
+  return !/^claude-(haiku|sonnet)-4-5/.test(model);
+}
+
 // The raw Anthropic Messages API shape.
-function anthropic_style(url: string, model: string): ProviderConfig {
+function anthropic_style(url: string, model: string, effort: string): ProviderConfig {
   return {
     url,
     headers: (api_key) => ({
@@ -305,6 +299,7 @@ function anthropic_style(url: string, model: string): ProviderConfig {
       // max_tokens is required. 0 is the official cache pre-warm: prefill runs (writing the
       // cache), returns immediately with empty content, and no output tokens are billed.
       'max_tokens': is_warmup ? 0 : 4096,
+      ...(effort && anthropic_takes_effort(model) ? { 'output_config': { 'effort': effort } } : {}),
       'messages': message_contents.map((content, i) => ({
         'role': 'user', // consecutive user messages are allowed; the API combines them into one turn
         'content': [{
@@ -336,7 +331,7 @@ function provider_config(): ProviderConfig & { provider: string } {
   const url = meta.custom_endpoint ? (settings.endpoint.trim() || meta.default_url) : meta.default_url;
   const model = settings.model || meta.default_model;
   const base = meta.style === "anthropic"
-    ? anthropic_style(url, model)
+    ? anthropic_style(url, model, settings.effort)
     : openai_style(url, model, settings.effort, meta.warmup_cap_param, meta.warmup_cap);
   return { provider: config.provider, ...base };
 }
@@ -365,7 +360,7 @@ function error_message_from_response(response_text: string): string | undefined 
 // Takes the prompt as a list of user-message contents rather than one string: some models
 // (gpt-5.6-luna) only prompt-cache whole messages, so the big shared notebook prefix must be
 // its own message — sent alone to warm, then unchanged while the final ask message varies.
-// (gpt-4o, Mercury, and Anthropic cache by prefix and hit either way.)
+// (gpt-4o and Anthropic cache by prefix and hit either way.)
 // Returns the XHR so callers can abort() a request that's no longer wanted (aborting fires
 // neither success nor failure). is_warmup makes a cache-warming request whose reply we
 // don't care about (each provider caps or suppresses the completion its own way).

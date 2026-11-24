@@ -250,8 +250,8 @@ export function create_ai_panel(state: State): HTMLElement {
 
   // The prompt shares a long prefix (the whole notebook code) across every keystroke's
   // request, and providers cache prompt prefixes for a few minutes, so send just the prefix
-  // on focus to warm that cache. Worth 1-5s per request on OpenAI, only ~50ms on Inception
-  // (Mercury's prefill is nearly free), but it costs nothing to keep for both.
+  // on focus to warm that cache. Worth 1-5s per request on OpenAI; it costs nothing to keep
+  // even for providers whose prefill is already fast.
   prompt_el.addEventListener("focus", () => {
     const { prefix } = prompt_prefix_for_llm(state);
     if (last_warm && last_warm.prefix === prefix && new Date().getTime() - last_warm.time < 3 * 60 * 1000) return;
@@ -380,7 +380,7 @@ function create_config_ui(state: State, header_el: HTMLElement, on_provider_chan
     // Provider dropdown. Switching only changes which provider is active — each provider's
     // model/effort/endpoint/key are stored separately and come back as you left them.
     // Order drives the dropdown; the generic escape hatch goes last.
-    const provider_order = ["openai", "anthropic", "gemini", "bedrock", "openrouter", "inception", "cerebras", "openai_compatible"];
+    const provider_order = ["openai", "anthropic", "gemini", "bedrock", "openrouter", "cerebras", "openai_compatible"];
     const provider_labels: { [v: string]: string } = {};
     provider_order.forEach(key => { provider_labels[key] = PROVIDERS[key].label; });
     header_control("Provider", fixed_dropdown(provider_order, provider, provider_labels, new_provider => {
@@ -514,7 +514,7 @@ Reply with the changes to Cell ${last_cell_no} as one or more SEARCH/REPLACE blo
 // Asking for SEARCH/REPLACE blocks instead of the whole cell keeps completions ~3x smaller,
 // and generation time is what dominates request latency.
 // The opener tolerates `<<<<<<< SEARCH`, ```SEARCH (fence glued on), or a bare SEARCH line —
-// Mercury 2 drops the <<<<<<< marker in ~1/3 of replies while keeping the rest of the block
+// some models (Inception's Mercury 2 did in ~1/3 of replies) drop the <<<<<<< marker while keeping the rest of the block
 // intact. The ======= and >>>>>>> REPLACE lines are still required, so a stray "SEARCH" line
 // in prose or code can't produce a false block on its own.
 function parse_search_replace_blocks(reply: string): { search: string, replace: string }[] {
