@@ -9,6 +9,8 @@
 
 <video controls style="width:90%"><source src="https://plottery.org/assets/Plottery%20Video%20Figure.mp4" type="video/mp4"></video>
 
+
+
 Plottery is an in-notebook graphical interface for Matplotlib. Instead of a static image, with Plottery `plt.show()` produces a rich graphical interface that lets you add plot elements, drag and resize shapes, tweak plot arguments with live preview, and prompt an LLM to make changes. All changes are written to the code live—the code is the ground truth—and code editing is supported at any time.
 
 Plottery is described in our paper...
@@ -189,4 +191,8 @@ Save to PNG from the Edit menu. (You can also add `plt.savefig('file.png')` thou
 
 ## Development
 
-See `DEVELOPING.md`.
+See [`DEVELOPING.md`](https://github.com/brianhempel/plottery/blob/main/DEVELOPING.md).
+
+## Acknowledgments
+
+🇺🇸 Proudly made in the USA. Work on Plottery was supported by U.S. National Science Foundation (NSF) Grants No. 2432644 "Direct Manipulation for Everyday Programming" and No. 2107397 "Human-Centric Program Synthesis". If you are a U.S. taxpayer, we extend our thanks, and we hope you feel that Plottery and research projects like it are a worthy use of your tax dollars. (Note that as of 2026, the NSF accounts for 0.12% of the U.S. federal budget. In comparison, debt interest payments account for 14.2%.)
