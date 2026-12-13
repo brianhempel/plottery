@@ -80,7 +80,7 @@ export function create_ai_panel(state: State): HTMLElement {
   const spinner_el = create_el("div", "plottery-spinner", prompt_wrapper);
 
   // ---- Live preview ----
-  // After 222ms of typing pause, send the prompt to the LLM and preview the resulting figure
+  // After 333ms of typing pause, send the prompt to the LLM and preview the resulting figure
   // and code. The code is written into the cell as one minimal replaceRange over the changed
   // span (never setValue: that would destroy the marks every widget syncs through; marks
   // outside the span survive both showing and reverting the preview) with the changed lines
@@ -244,7 +244,7 @@ export function create_ai_panel(state: State): HTMLElement {
     if ((preview && !preview_is_current()) || (message && !message_is_current()) ||
         (error_shown && error_shown.user_prompt !== prompt_el.value)) revert_preview();
     if (prompt_el.value.trim() !== "") {
-      debounce_timer = window.setTimeout(() => { debounce_timer = undefined; request_preview(); }, 222);
+      debounce_timer = window.setTimeout(() => { debounce_timer = undefined; request_preview(); }, 333);
     }
   });
 
@@ -363,6 +363,23 @@ function create_config_ui(state: State, header_el: HTMLElement, on_provider_chan
         opt.value = s;
       });
       input.setAttribute("list", datalist.id);
+      // Browsers only list the options that match the field's text, so a filled-in field
+      // (e.g. "gpt-4o") offers just itself. On focus, move the value into the placeholder so
+      // the whole list shows; on blur, put it back unless the user typed or picked something
+      // (the "input" event, which also covers deliberately clearing the field).
+      let saved: string | null = null;
+      input.addEventListener("focus", () => {
+        if (input.value === "") return;
+        saved = input.value;
+        input.placeholder = saved;
+        input.value = "";
+      });
+      input.addEventListener("input", () => { saved = null; });
+      input.addEventListener("blur", () => {
+        if (saved !== null) input.value = saved;
+        saved = null;
+        input.placeholder = placeholder;
+      });
     }
     input.addEventListener("input", () => on_input(input.value));
     return input;

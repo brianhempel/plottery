@@ -4,7 +4,7 @@ import { MappingTableRuntime, State } from "../types";
 import { TextMarker, MarkerRange } from "../utils/codemirror";
 import { debounce, log_event } from "../utils/instrumentation";
 import { get_persistent_item } from "../utils/misc";
-import { LLMApiKeys } from "../utils/llm";
+import { LLMApiKeys, note_server_llm_keys } from "../utils/llm";
 import { undo_group_origin } from "./undo_group";
 import { CellCallbacks, CellMessage, JupyterType } from "../utils/types";
 
@@ -781,7 +781,9 @@ print(${JSON.stringify(sentinel)} + _plottery.llm_api_keys_json())`;
   const promise = kernel_eval_stdout(code, state).then(stdout => {
     const line = stdout.split("\n").find(l => l.startsWith(sentinel));
     if (!line) throw new Error("plottery: no server-key line in kernel output");
-    return JSON.parse(line.slice(sentinel.length)) as LLMApiKeys;
+    const keys = JSON.parse(line.slice(sentinel.length)) as LLMApiKeys;
+    note_server_llm_keys(keys); // so a never-configured panel can start on a provider with a key
+    return keys;
   }).catch(err => {
     console.warn("plottery: couldn't fetch server LLM keys from kernel", err);
     w.__plottery_server_llm_keys = undefined; // let the next call retry

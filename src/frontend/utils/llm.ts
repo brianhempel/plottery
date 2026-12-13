@@ -78,11 +78,17 @@ export function llm_config_constants(): {
     // Raw Anthropic Messages API. Median end-to-end latency on a ~11-13k-token warmed prompt
     // (Nov 2026): haiku-4-5 1.04s (no thinking), sonnet-5-5 1.21s, haiku-5-5 1.28s,
     // opus-5-5 1.68s (all at effort low). Haiku 5.5 thinks by default, even at low effort.
-    models: ["claude-haiku-4-5", "claude-sonnet-5-5", "claude-haiku-5-5", "claude-opus-5-5"],
-    default_model: "claude-haiku-4-5",
+    // Fast mode (Dec 2026, same prompt, interleaved): opus-5-5-fast 0.88s vs haiku-4-5 1.41s,
+    // gpt-4o 1.10s, and opus-5-5 2.07s in that run — but at 2x Opus's standard price.
+    // Thinking off (Dec 2026, interleaved, 15 rounds): haiku-5-5 at effort none 1.07s vs
+    // haiku-4-5 1.25s, gpt-4o 1.27s, and haiku-5-5 at low (still thinking) 1.78s; at a tenth
+    // of Haiku 4.5's price.
+    models: ["claude-haiku-5-5", "claude-haiku-4-5", "claude-opus-5-5-fast", "claude-sonnet-5-5", "claude-opus-5-5"],
+    default_model: "claude-haiku-5-5",
     // Sent as output_config.effort, except to models that reject it (anthropic_takes_effort).
-    efforts: ["", "low", "medium", "high"],
-    default_effort: "low",
+    // "none" is ours, not the API's: effort low plus thinking off (anthropic_thinking_off).
+    efforts: ["", "none", "low", "medium", "high"],
+    default_effort: "none",
     custom_effort: false,
     warmup_cap_param: "",
     warmup_cap: 0,
@@ -143,9 +149,22 @@ export function llm_config_constants(): {
     style: "openai",
     default_url: "https://api.cerebras.ai/v1/chat/completions",
     custom_endpoint: false,
-    models: ["gpt-oss-120b", "qwen-3.8-27b"],
-    default_model: "gpt-oss-120b", // ~270-680ms warmed: fast for a 120B reasoning model
-    efforts: ["low", "medium", "high"], // 'none' is rejected; only low/medium/high
+    // Dec 2026, ~9-11k-token warmed prompt: inkling-2-small at low 0.41s median and 88% on a
+    // 54-edit accuracy corpus (medium: 0.57s, 91%, a gap within noise; minimal: ~45ms faster,
+    // same 88%, but qwen and gpt-oss reject it and effort carries over when you switch models;
+    // none often writes its reasoning as prose instead of an edit). gpt-oss-120b at low is a bit faster (0.34s) but
+    // got 74-85%, often with SEARCH text that doesn't match the cell; qwen-3.8-27b at low 0.55s,
+    // 83%. Haiku 5.5 at effort none (Anthropic) got 96-100% at ~1.1s. Caveat: inkling's limit
+    // is 100k tokens/min (qwen 150k, gpt-oss 500k), cached tokens count, and a preview request
+    // on a large notebook is ~11k, so fast typing on a big notebook can hit it.
+    models: ["inkling-2-small", "gpt-oss-120b", "qwen-3.8-27b"],
+    default_model: "inkling-2-small",
+    // One list for all three models, which take different reasoning_effort values: inkling
+    // none/minimal/low/medium/high/xhigh/max (default high, slow here), qwen none/low/medium/high,
+    // gpt-oss only low/medium/high. Low works on all of them. An unsupported value comes back as
+    // the provider's 400 message in the panel. See
+    // https://inference-docs.cerebras.ai/capabilities/reasoning
+    efforts: ["", "none", "minimal", "low", "medium", "high", "xhigh", "max"],
     default_effort: "low",
     custom_effort: false,
     warmup_cap_param: "max_completion_tokens",
@@ -167,7 +186,10 @@ export function llm_config_constants(): {
     warmup_cap: 16,
   },
   },
-  DEFAULT_PROVIDER: "openai",
+  // Haiku 5.5 at effort none was the only setup to get all of a 54-edit accuracy corpus right
+  // (Dec 2026: gpt-4o 43, Cerebras gpt-oss-120b 46), at ~1s. See starting_provider for the
+  // fallback when the server has no Anthropic key.
+  DEFAULT_PROVIDER: "anthropic",
   CONFIG_KEY: "plottery_llm_config",
   };
 }
@@ -187,7 +209,7 @@ function default_settings(provider: string): LLMProviderSettings {
 // Always returns settings for every known provider, so callers can read straight through
 // without defaulting at each use site.
 export function get_llm_config(): LLMConfig {
-  const { PROVIDERS, DEFAULT_PROVIDER, CONFIG_KEY } = llm_config_constants();
+  const { PROVIDERS, CONFIG_KEY } = llm_config_constants();
   let stored: any = {};
   try { stored = JSON.parse(window.localStorage.getItem(CONFIG_KEY) || "{}") || {}; } catch { /* ignore */ }
 
@@ -198,9 +220,27 @@ export function get_llm_config(): LLMConfig {
   migrate_old_config_shapes(by_provider, stored);
 
   return {
-    provider: PROVIDERS[stored.provider] ? stored.provider : DEFAULT_PROVIDER,
+    provider: PROVIDERS[stored.provider] ? stored.provider : starting_provider(),
     by_provider,
   };
+}
+
+// The server's keys once fetch_server_llm_keys has them, for starting_provider. Kept on window,
+// not in a top-level `let` (AGENTS.md "No Outer-Level consts in Typescript").
+export function note_server_llm_keys(keys: LLMApiKeys): void {
+  (window as any).__plottery_server_llm_keys_resolved = keys;
+}
+
+// The provider until the user picks one: DEFAULT_PROVIDER, unless the server has no key for it
+// but has one for another provider (say only OPENAI_API_KEY is set), in which case the first of
+// those, so the panel works with no setup. Computed rather than saved, so adding the default's
+// key to the server later moves an untouched config over to it.
+function starting_provider(): string {
+  const { PROVIDERS, DEFAULT_PROVIDER } = llm_config_constants();
+  const server_keys: LLMApiKeys = (window as any).__plottery_server_llm_keys_resolved || {};
+  const has_key = (provider: string) => (server_keys[provider] || "").trim() !== "";
+  if (has_key(DEFAULT_PROVIDER)) return DEFAULT_PROVIDER;
+  return Object.keys(PROVIDERS).find(has_key) || DEFAULT_PROVIDER;
 }
 
 // Older shapes of the stored config, newest first:
@@ -284,8 +324,24 @@ function anthropic_takes_effort(model: string): boolean {
   return !/^claude-(haiku|sonnet)-4-5/.test(model);
 }
 
-// The raw Anthropic Messages API shape.
+// How effort "none" turns thinking off, which differs per model: Haiku 5.5 takes 'disabled';
+// Sonnet 5.5 400s on 'disabled' and takes 'between_tools' instead. Haiku and Sonnet 4.5 don't
+// think unless asked. Opus 5.5 and Fable always think (every way of turning it off 400s), so
+// for them, and for models not listed here, "none" is just effort low.
+function anthropic_thinking_off(model: string): { 'type': string } | undefined {
+  if (/^claude-haiku-5-5/.test(model)) return { 'type': 'disabled' };
+  if (/^claude-sonnet-5-5/.test(model)) return { 'type': 'between_tools' };
+  return undefined;
+}
+
+// The raw Anthropic Messages API shape. A "-fast" model name (Microsoft Foundry's name for a
+// fast-mode deployment) is sent as the base model with speed: "fast", so fast mode is just
+// another entry in the model dropdown.
 function anthropic_style(url: string, model: string, effort: string): ProviderConfig {
+  const fast = model.endsWith("-fast");
+  const api_model = fast ? model.slice(0, -"-fast".length) : model;
+  const thinking_off = effort === "none" ? anthropic_thinking_off(api_model) : undefined;
+  const api_effort = effort === "none" ? "low" : effort;
   return {
     url,
     headers: (api_key) => ({
@@ -295,19 +351,24 @@ function anthropic_style(url: string, model: string, effort: string): ProviderCo
       'anthropic-dangerous-direct-browser-access': 'true',
     }),
     body: (message_contents, is_warmup) => ({
-      'model': model,
+      'model': api_model,
+      // Speed is part of the prompt-cache key, so warmup and real requests must agree (they do).
+      ...(fast ? { 'speed': 'fast' } : {}),
       // max_tokens is required. 0 is the official cache pre-warm: prefill runs (writing the
       // cache), returns immediately with empty content, and no output tokens are billed.
       'max_tokens': is_warmup ? 0 : 4096,
-      ...(effort && anthropic_takes_effort(model) ? { 'output_config': { 'effort': effort } } : {}),
+      ...(api_effort && anthropic_takes_effort(api_model) ? { 'output_config': { 'effort': api_effort } } : {}),
+      // Thinking settings are part of the prompt-cache key too; warmup and real requests agree.
+      ...(thinking_off ? { 'thinking': thinking_off } : {}),
       'messages': message_contents.map((content, i) => ({
         'role': 'user', // consecutive user messages are allowed; the API combines them into one turn
         'content': [{
           'type': 'text',
           'text': content,
           // Anthropic caching is explicit: mark the prefix message as the cache breakpoint.
-          // Haiku 4.5's minimum cacheable prefix is 4096 tokens — a small notebook below
-          // that silently won't cache (fine; small prefills are fast anyway). 5-minute TTL.
+          // Below the minimum cacheable prefix (512 tokens on Haiku 5.5 and the 5.x models,
+          // 4096 on Haiku 4.5) it silently won't cache; fine, small prefills are fast anyway.
+          // 5-minute TTL.
           ...(i === 0 ? { 'cache_control': { 'type': 'ephemeral' } } : {}),
         }],
       })),
