@@ -43,7 +43,9 @@ export function method_info_to_method_with_args(method_info: MethodInfo, avoid_n
 
   let receiver_dot_name = `${method_info.receiver_name}.${method_info.name}`;
 
-  let ret_name = name_for_ret_type(method_info.type.ret_type);
+  // Only name the result when later calls will need it as a receiver (`ax2 = ax.twinx()`).
+  // Otherwise idiomatic Matplotlib discards it: `ax.bar(...)`, not `bar_container = ax.bar(...)`.
+  let ret_name = returns_axes_or_figure(method_info.type.ret_type) ? name_for_ret_type(method_info.type.ret_type) : null;
   let perhaps_assignment = ret_name ? `${non_colliding_name(ret_name, avoid_names)} = ` : '';
   let code = `${perhaps_assignment}${receiver_dot_name}(${required_positional_arg_codes.concat(required_keyword_arg_codes).join(', ')})`;
 
@@ -59,6 +61,22 @@ export function method_info_to_method_with_args(method_info: MethodInfo, avoid_n
 function identifier_to_words(s: string): string[] {
   const words = s.match(/\'|(?:^[^A-Za-z0-9\s\'])?(?:[^a-z\_\s\'\.]+$|[^a-z\_\s\'\.]+[0-9\.]|[^a-z\_\s\'\.]+(?![a-z])|[A-Z][^A-Z0-9\_\s\'\.]+\.?|[^A-Z0-9\_\s\'\.]+\.?)/g)
   return words || [s];
+}
+
+// Whether the type is, or holds (in a tuple, list, union, ...), an Axes- or Figure-like object:
+// Axes, PolarAxes, Axes3D, SecondaryAxis, Figure, SubFigure.
+function returns_axes_or_figure(type: Type | undefined): boolean {
+  switch (type?.[".class"]) {
+    case "Instance":
+      return /(Axes|Axes3D|SecondaryAxis|Figure)$/.test(type.type_ref) || (type.args ?? []).some(returns_axes_or_figure); // serialize_type omits empty args
+    case "TupleType":
+    case "UnionType":
+      return type.items.some(returns_axes_or_figure);
+    case "TypeAliasType":
+      return returns_axes_or_figure(type.resolved);
+    default:
+      return false;
+  }
 }
 
 // Convert the return type into a name
