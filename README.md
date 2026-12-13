@@ -64,7 +64,7 @@ Click the buttons on the plot to add new chart elements like titles, plotting fu
 
 ### Binding Data
 
-Plottery suggests possible values for function call arguments, so you can quickly bind your data to the plotting functions. You can also write ordinary code for any argument, to, for examples, compute a mean.
+Plottery suggests possible values for function call arguments, so you can quickly bind your data to the plotting functions. You can also write ordinary code for any argument, to, for example, compute a mean.
 
 <video class="walkthrough" controls muted playsinline preload="metadata" style="aspect-ratio:8/5" aria-label="Binding Data">
   <source src="https://plottery.org/assets/walkthrough_videos/av1/03-binding-data.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
@@ -104,7 +104,7 @@ Calls may be reordered or hidden (commented out) in the Layers panel.
 
 ### Linking Properties with a Variable
 
-Select multiple shapes with shift-click to change their properties together. To enforce the sharing permanently, click the link button to insert add single shared variable that is used for both shapes' properties.
+Select multiple shapes with shift-click to change their properties together. To enforce the sharing permanently, click the link button to insert a single shared variable that is used for both shapes' properties.
 
 <video class="walkthrough" controls muted playsinline preload="metadata" style="aspect-ratio:8/5" aria-label="Linking Properties with a Variable">
   <source src="https://plottery.org/assets/walkthrough_videos/av1/07-linking-properties.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
@@ -114,7 +114,7 @@ Select multiple shapes with shift-click to change their properties together. To 
 
 ### List Comprehensions
 
-If you want to change item colors or sizes based on your data, Matplotlib cannot infer the colors/sizes from your data, it requires you to give it a list of the colors/sizes to plot. Click the table icon to open a list comprehension editor to help you author this transformation. Here, we set a special color for the months of `"May"` and `"June"`.
+If you want to change item colors or sizes based on your data, Matplotlib will not choose colors/sizes from your data, rather it requires you to give it a list of the colors/sizes to plot. Click the table icon to open a list comprehension editor to help you author this transformation. Here, we set a special color for the months of `"May"` and `"June"`. If you need to, for example, compute circle sizes for a bubble chart, you can write math like `x*100` for the "Default" (not shown).
 
 <video class="walkthrough" controls muted playsinline preload="metadata" style="aspect-ratio:8/5" aria-label="List Comprehensions">
   <source src="https://plottery.org/assets/walkthrough_videos/av1/08-list-comprehensions.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
@@ -134,7 +134,7 @@ Provide an API key and you can use AI. AI results are previewed when you stop ty
 
 ### Multiple Plots
 
-You can use function calls or for-loops to make multiple plots. Pick which one to show in a dropdown.
+You can use function calls or for-loops to make multiple plots, and Plottery will continue to work. Pick which plot to show in a dropdown.
 
 <video class="walkthrough" controls muted playsinline preload="metadata" style="aspect-ratio:8/5" aria-label="Multiple Plots">
   <source src="https://plottery.org/assets/walkthrough_videos/av1/10-multiple-plots.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
@@ -155,16 +155,39 @@ Save to PNG from the Edit menu. (You can also add `plt.savefig('file.png')` thou
 <script>
 (() => {
   if (!window.IntersectionObserver) return;
+  const touchPlayer = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
   const replayDelay = 1000;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('video.walkthrough').forEach(video => {
     let inView = false;
     let active = false;
     let replayTimer;
-    const play = () => video.play().catch(() => {
-      // The controls remain available if the browser blocks autoplay.
-    });
+    // Mobile playback stays unobstructed until a tap pauses it for the native controls.
+    function showControls(event) {
+      if (video.controls) return;
+      event.preventDefault();
+      clearTimeout(replayTimer);
+      video.pause();
+      video.controls = true;
+    }
+    if (touchPlayer) {
+      video.tabIndex = 0;
+      video.style.cursor = 'pointer';
+      video.controls = reducedMotion.matches;
+      video.addEventListener('click', showControls);
+      video.addEventListener('keydown', event => {
+        if (event.key === ' ' || event.key === 'Enter') showControls(event);
+      });
+      video.addEventListener('play', () => { video.controls = false; });
+    }
+    function play() {
+      if (touchPlayer) video.controls = false;
+      video.play().catch(error => {
+        if (error.name !== 'AbortError') video.controls = true;
+      });
+    }
     function update() {
+      if (reducedMotion.matches && touchPlayer) video.controls = true;
       const shouldPlay = inView && !document.hidden && !reducedMotion.matches;
       if (shouldPlay === active) return;
       active = shouldPlay;
