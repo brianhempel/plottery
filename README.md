@@ -174,11 +174,24 @@ Save to PNG from the Edit menu. (You can also add `plt.savefig('file.png')` thou
       video.tabIndex = 0;
       video.style.cursor = 'pointer';
       video.controls = reducedMotion.matches;
-      video.addEventListener('click', showControls);
+      // Safari can deliver the Play button's click after the controls disappear.
+      // Only a tap that started on the unobstructed video should pause it.
+      let tapToPause = false;
+      video.addEventListener('pointerdown', event => {
+        tapToPause = event.isPrimary && !video.controls;
+      });
+      video.addEventListener('pointercancel', () => { tapToPause = false; });
+      video.addEventListener('click', event => {
+        if (tapToPause) showControls(event);
+        tapToPause = false;
+      });
       video.addEventListener('keydown', event => {
         if (event.key === ' ' || event.key === 'Enter') showControls(event);
       });
-      video.addEventListener('play', () => { video.controls = false; });
+      video.addEventListener('play', () => {
+        tapToPause = false;
+        video.controls = false;
+      });
     }
     function play() {
       if (touchPlayer) video.controls = false;
