@@ -4,7 +4,7 @@
 <meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1'><style type='text/css'>html {overflow-x: initial !important;}</style>
 <style type='text/css'  id="style-base">:root { --bg-color: #ffffff; --text-color: #333333; --select-text-bg-color: #B5D6FC; --select-text-font-color: auto; --monospace: "Lucida Console",Consolas,"Courier",monospace; --title-bar-height: 20px; }
 .mac-os-11 { --title-bar-height: 28px; }
-html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI Emoji", "SF Pro", sans-serif; -webkit-font-smoothing: antialiased; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: Helvetica Neue, Helvetica, Arial, Segoe UI Emoji, SF Pro, sans-serif; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, h4, h5 { white-space: pre-wrap; }
 body { margin: 0px; padding: 0px; height: auto; inset: 0px; font-size: 1rem; line-height: 1.428571; overflow-x: hidden; background: inherit; }
 iframe { margin: auto; }
@@ -27,7 +27,7 @@ body.typora-export { padding-left: 30px; padding-right: 30px; }
 #write ol, #write ul { position: relative; }
 img { max-width: 100%; vertical-align: middle; image-orientation: from-image; }
 img:not([height]) { height: auto; }
-button, input, select, textarea { color: inherit; font-style: inherit; font-variant-caps: inherit; font-weight: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-size-adjust: inherit; font-kerning: inherit; font-variant-alternates: inherit; font-variant-ligatures: inherit; font-variant-numeric: inherit; font-variant-east-asian: inherit; font-variant-position: inherit; font-feature-settings: inherit; font-optical-sizing: inherit; font-variation-settings: inherit; }
+button, input, select, textarea { color: inherit; font-style: inherit; font-variant-caps: inherit; font-weight: inherit; font-width: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-size-adjust: inherit; font-kerning: inherit; font-variant-alternates: inherit; font-variant-ligatures: inherit; font-variant-numeric: inherit; font-variant-east-asian: inherit; font-variant-position: inherit; font-variant-emoji: inherit; font-feature-settings: inherit; font-optical-sizing: inherit; font-variation-settings: inherit; }
 input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
 *, ::after, ::before { box-sizing: border-box; }
 svg sub, svg sup { position: static; }
@@ -57,7 +57,7 @@ thead, tr { break-inside: avoid; break-after: auto; }
 thead { display: table-header-group; }
 table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
 table.md-table td { min-width: 32px; }
-.CodeMirror-gutters { border-right-width: 0px; border-right-style: none; border-right-color: currentcolor; background-color: inherit; }
+.CodeMirror-gutters { border-right: 0px; background-color: inherit; }
 .CodeMirror-linenumber { -webkit-user-select: none; }
 .CodeMirror { text-align: left; }
 .CodeMirror-placeholder { opacity: 0.3; }
@@ -143,11 +143,11 @@ kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 
 .md-comment { color: rgb(162, 127, 3); opacity: 0.6; font-family: var(--monospace); }
 code { text-align: left; vertical-align: initial; }
 a.md-print-anchor { white-space: pre !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
-.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.os-windows.monocolor-emoji .md-emoji { font-family: Segoe UI Symbol, sans-serif; }
 .md-diagram-panel > svg { max-width: 100%; }
 [lang="flow"] svg, [lang="mermaid"] svg { max-width: 100%; height: auto; }
 [lang="mermaid"] .node text { font-size: 1rem; }
-table tr th { border-bottom-width: 0px; border-bottom-style: none; border-bottom-color: currentcolor; }
+table tr th { border-bottom: 0px; }
 video { max-width: 100%; display: block; margin: 0px auto; }
 iframe { max-width: 100%; width: 100%; border: medium; }
 .highlight td, .highlight tr { border: 0px; }
@@ -191,14 +191,14 @@ mark .md-meta { color: rgb(0, 0, 0); }
 .outline-label { cursor: pointer; display: table-cell; vertical-align: middle; text-decoration: none; color: inherit; }
 .outline-label:hover { text-decoration: underline; }
 .outline-item:hover { border-color: rgb(245, 245, 245); background-color: var(--item-hover-bg-color); }
-.outline-item:hover { margin-left: -28px; margin-right: -28px; border-left-width: 28px; border-left-style: solid; border-left-color: transparent; border-right-width: 28px; border-right-style: solid; border-right-color: transparent; }
+.outline-item:hover { margin-left: -28px; margin-right: -28px; border-left: 28px solid transparent; border-right: 28px solid transparent; }
 .outline-item-single .outline-expander::before, .outline-item-single .outline-expander:hover::before { display: none; }
 .outline-item-open > .outline-item > .outline-expander::before { content: ""; }
 .outline-children { display: none; }
 .info-panel-tab-wrapper { display: none; }
 .outline-item-open > .outline-children { display: block; }
 .typora-export .outline-item { padding-top: 1px; padding-bottom: 1px; }
-.typora-export .outline-item:hover { margin-right: -8px; border-right-width: 8px; border-right-style: solid; border-right-color: transparent; }
+.typora-export .outline-item:hover { margin-right: -8px; border-right: 8px solid transparent; }
 .typora-export .outline-expander::before { content: "+"; font-family: inherit; top: -1px; }
 .typora-export .outline-expander:hover::before, .typora-export .outline-item-open > .outline-item > .outline-expander::before { content: "−"; }
 .typora-export-collapse-outline .outline-children { display: none; }
@@ -212,7 +212,7 @@ mjx-container { break-inside: avoid; }
 .md-alert.md-alert-warning { border-left-color: rgb(154, 103, 0); }
 .md-alert.md-alert-tip { border-left-color: rgb(31, 136, 61); }
 .md-alert.md-alert-caution { border-left-color: rgb(207, 34, 46); }
-.md-alert { padding: 0px 1em; margin-bottom: 16px; color: inherit; border-left-width: 0.25em; border-left-style: solid; border-left-color: rgb(0, 0, 0); }
+.md-alert { padding: 0px 1em; margin-bottom: 16px; color: inherit; border-left: 0.25em solid rgb(0, 0, 0); }
 .md-alert-text-note { color: rgb(9, 105, 218); }
 .md-alert-text-important { color: rgb(130, 80, 223); }
 .md-alert-text-warning { color: rgb(154, 103, 0); }
@@ -227,7 +227,7 @@ mjx-container { break-inside: avoid; }
 .CodeMirror.cm-s-inner { background: inherit; }
 .CodeMirror-scroll { overflow: auto hidden; z-index: 3; }
 .CodeMirror-gutter-filler, .CodeMirror-scrollbar-filler { background-color: rgb(255, 255, 255); }
-.CodeMirror-gutters { border-right-width: 1px; border-right-style: solid; border-right-color: rgb(221, 221, 221); background: inherit; white-space: nowrap; }
+.CodeMirror-gutters { border-right: 1px solid rgb(221, 221, 221); background: inherit; white-space: nowrap; }
 .CodeMirror-linenumber { padding: 0px 3px 0px 5px; text-align: right; color: rgb(153, 153, 153); }
 .cm-s-inner .cm-keyword { color: rgb(119, 0, 136); }
 .cm-s-inner .cm-atom, .cm-s-inner.cm-atom { color: rgb(34, 17, 153); }
@@ -280,14 +280,14 @@ div.CodeMirror span.CodeMirror-nonmatchingbracket { color: rgb(255, 34, 34); }
 .CodeMirror-lines { cursor: text; }
 .CodeMirror pre { border-radius: 0px; border-width: 0px; background: 0px 0px; font-family: inherit; font-size: inherit; margin: 0px; white-space: pre; overflow-wrap: normal; color: inherit; z-index: 2; position: relative; overflow: visible; }
 .CodeMirror-wrap pre { overflow-wrap: break-word; white-space: pre-wrap; word-break: normal; }
-.CodeMirror-code pre { border-right-width: 30px; border-right-style: solid; border-right-color: transparent; width: fit-content; }
-.CodeMirror-wrap .CodeMirror-code pre { border-right-width: medium; border-right-style: none; border-right-color: currentcolor; width: auto; }
+.CodeMirror-code pre { border-right: 30px solid transparent; width: fit-content; }
+.CodeMirror-wrap .CodeMirror-code pre { border-right: medium; width: auto; }
 .CodeMirror-linebackground { position: absolute; inset: 0px; z-index: 0; }
 .CodeMirror-linewidget { position: relative; z-index: 2; overflow: auto; }
 .CodeMirror-wrap .CodeMirror-scroll { overflow-x: hidden; }
 .CodeMirror-measure { position: absolute; width: 100%; height: 0px; overflow: hidden; visibility: hidden; }
 .CodeMirror-measure pre { position: static; }
-.CodeMirror div.CodeMirror-cursor { position: absolute; visibility: hidden; border-right-width: medium; border-right-style: none; border-right-color: currentcolor; width: 0px; }
+.CodeMirror div.CodeMirror-cursor { position: absolute; visibility: hidden; border-right: medium; width: 0px; }
 .CodeMirror div.CodeMirror-cursor { visibility: hidden; }
 .CodeMirror-focused div.CodeMirror-cursor { visibility: inherit; }
 .cm-searching { background: rgba(255, 255, 0, 0.4); }
@@ -709,6 +709,90 @@ header, .context-menu, .megamenu-content, footer{
 <p style="text-align:center;font-size:29px;margin:0">Graphical Editing for Matplotlib</p>
 <p style="text-align:center;">
 <a href="https://plottery.org/assets/Plottery-%20A%20Code-Integrated%20GUI%20for%20Matplotlib%20Preprint%20with%20Appendix.pdf">Paper</a> · <a href="https://plottery.org/assets/Plottery%20Video%20Figure.mp4">5min Video Figure</a> · <a href="https://plottery.org/assets/Plottery-%20A%20Code-Integrated%20GUI%20for%20Matplotlib%20Appendix.pdf">Appendix</a> · <a href="https://doi.org/10.17605/OSF.IO/DBU3C">Study Replication Package</a>
-</p><video controls style="width:80%"><source src="https://plottery.org/assets/Plottery%20Video%20Figure.mp4" type="video/mp4"></video><p><span>Plottery is an in-notebook graphical interface for Matplotlib. Instead of a static image, with Plottery </span><code>plt.show()</code><span> produces a rich graphical interface that lets you add plot elements, drag and resize shapes, tweak plot arguments with live preview, and prompt an LLM to make changes. All changes are written to the code live—the code is the ground truth—and code editing is supported at any time.</span></p><p><span>Plottery is described in our paper...</span></p><blockquote><p><span>Brian Hempel, Ruanqianqian (Lisa) Huang, Devamardeep Hayatpur, Sorin Lerner, and Haijun Xia. </span><em><span>Plottery: A Code-Integrated GUI for Matplotlib.</span></em><span> VL/HCC 2026.</span></p></blockquote><p><span>...and won Best Paper. Despite being research software, it should be plausibly usable. See install instructions below.</span></p><h2 id='install'><span>Install</span></h2><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: currentcolor;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: currentcolor;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">pip install plottery-ui</span></pre></div></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: transparent; top: 22px;"></div><div class="CodeMirror-gutters" style="display: none; height: 22px;"></div></div></div></pre><p><span>Install it into the environment you run Jupyter from (JupyterLab 4 or Notebook 7). To install JupyterLab along with it, use </span><code>pip install &quot;plottery-ui[lab]&quot;</code><span>. Then start Jupyter and any cell that calls </span><code>plt.show()</code><span> shows the Plottery UI. The </span><strong><span>Plottery</span></strong><span> toggle in the notebook toolbar turns it off.</span></p><p><span>If your notebook&#39;s kernel runs in a different Python environment than Jupyter itself, install </span><code>plottery-ui</code><span> into the kernel&#39;s environment too. Otherwise plots appear as ordinary Matplotlib images, with a message saying so.</span></p><p><span>To avoid having to type your LLM provider&#39;s API key on the front-end, set an LLM API key (e.g. </span><code>OPENAI_API_KEY</code><span> or </span><code>ANTHROPIC_API_KEY</code><span>) in the environment you start Jupyter from.</span></p><h2 id='development'><span>Development</span></h2><p><span>See </span><code>DEVELOPING.md</code><span>.</span></p><p>&nbsp;</p></div></div>
+</p><p>&nbsp;</p><video controls style="width:80%"><source src="https://plottery.org/assets/Plottery%20Video%20Figure.mp4" type="video/mp4"></video><p><span>Plottery is an in-notebook graphical interface for Matplotlib. Instead of a static image, with Plottery </span><code>plt.show()</code><span> produces a rich graphical interface that lets you add plot elements, drag and resize shapes, tweak plot arguments with live preview, and prompt an LLM to make changes. All changes are written to the code live—the code is the ground truth—and code editing is supported at any time.</span></p><p><span>Plottery is described in our paper...</span></p><blockquote><p><span>Brian Hempel, Ruanqianqian (Lisa) Huang, Devamardeep Hayatpur, Sorin Lerner, and Haijun Xia. </span><em><span>Plottery: A Code-Integrated GUI for Matplotlib.</span></em><span> VL/HCC 2026.</span></p></blockquote><p><span>...and won Best Paper. Despite being research software, it should be plausibly usable. See install instructions below.</span></p><h2 id='install'><span>Install</span></h2><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.507813px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: medium;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: medium;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">pip install plottery-ui</span></pre></div></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 23px;"></div><div class="CodeMirror-gutters" style="display: none; height: 23px;"></div></div></div></pre><p><span>Install it into the environment you run Jupyter from (JupyterLab 4 or Notebook 7). To install JupyterLab along with it, use </span><code>pip install &quot;plottery-ui[lab]&quot;</code><span>. Then start Jupyter and any cell that calls </span><code>plt.show()</code><span> shows the Plottery interface. The &quot;Plottery&quot; toggle in the notebook toolbar turns Plottery&#39;s interface off.</span></p><p><span>If your notebook&#39;s kernel runs in a different Python environment than Jupyter itself, install </span><code>plottery-ui</code><span> into the kernel&#39;s environment too. Otherwise plots appear as ordinary Matplotlib images, with a message saying so.</span></p><p><span>Plottery&#39;s interface lets you enter API keys for AI usage. To avoid having to type your LLM provider&#39;s API key on the front-end, you can optionally set one or more of these in the environment you start Jupyter from:</span></p><p><code>ANTHROPIC_API_KEY</code>
+<code>AWS_BEARER_TOKEN_BEDROCK</code>
+<code>CEREBRAS_API_KEY</code>
+<code>GEMINI_API_KEY</code><span> (or </span><code>GOOGLE_API_KEY</code><span>)</span>
+<code>OPENAI_API_KEY</code>
+<code>OPENROUTER_API_KEY</code></p><p><span>The overall best balance of speed and correctness is probably Haiku 5.5 with thinking set to &quot;none&quot;. </span><a href='https://inference-docs.cerebras.ai/models/overview'><span>Cerebras models</span></a><span> are even faster, but with occasional mistakes.</span></p><h2 id='walkthrough'><span>Walkthrough</span></h2><h3 id='new-plot'><span>New Plot</span></h3><p><span>Click the &quot;New Plot&quot; button in the interface to add the necessary imports and a cell with a blank plot. (Imports already present in your notebook will not be added.)</span></p><video class="walkthrough" controls muted playsinline preload="metadata" style="width:80%;aspect-ratio:8/5" aria-label="New Plot">
+  <source src="https://plottery.org/assets/walkthrough_videos/av1/01-new-plot.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+  <source src="https://plottery.org/assets/walkthrough_videos/h264/01-new-plot.mp4" type='video/mp4; codecs="avc1.640032"'>
+  <a href="https://plottery.org/assets/walkthrough_videos/h264/01-new-plot.mp4">Watch New Plot</a>
+</video><h3 id='adding-chart-elements'><span>Adding Chart Elements</span></h3><p><span>Click the buttons on the plot to add new chart elements like titles, plotting functions, and annotations.</span></p><video class="walkthrough" controls muted playsinline preload="metadata" style="width:80%;aspect-ratio:8/5" aria-label="Adding Chart Elements">
+  <source src="https://plottery.org/assets/walkthrough_videos/av1/02-adding-chart-elements.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+  <source src="https://plottery.org/assets/walkthrough_videos/h264/02-adding-chart-elements.mp4" type='video/mp4; codecs="avc1.640032"'>
+  <a href="https://plottery.org/assets/walkthrough_videos/h264/02-adding-chart-elements.mp4">Watch Adding Chart Elements</a>
+</video><h3 id='binding-data'><span>Binding Data</span></h3><p><span>Plottery suggests possible values for function call arguments, so you can quickly bind your data to the plotting functions. You can also write ordinary code for any argument, to, for examples, compute a mean.</span></p><video class="walkthrough" controls muted playsinline preload="metadata" style="width:80%;aspect-ratio:8/5" aria-label="Binding Data">
+  <source src="https://plottery.org/assets/walkthrough_videos/av1/03-binding-data.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+  <source src="https://plottery.org/assets/walkthrough_videos/h264/03-binding-data.mp4" type='video/mp4; codecs="avc1.640032"'>
+  <a href="https://plottery.org/assets/walkthrough_videos/h264/03-binding-data.mp4">Watch Binding Data</a>
+</video><h3 id='setting-properties'><span>Setting Properties</span></h3><p><span>You can quickly set visual properties through the Properties panel. Your code is immediately updated and the result immediately shown.</span></p><video class="walkthrough" controls muted playsinline preload="metadata" style="width:80%;aspect-ratio:8/5" aria-label="Setting Properties">
+  <source src="https://plottery.org/assets/walkthrough_videos/av1/04-setting-properties.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+  <source src="https://plottery.org/assets/walkthrough_videos/h264/04-setting-properties.mp4" type='video/mp4; codecs="avc1.640032"'>
+  <a href="https://plottery.org/assets/walkthrough_videos/h264/04-setting-properties.mp4">Watch Setting Properties</a>
+</video><h3 id='on-plot-direct-manipulation'><span>On-Plot Direct Manipulation</span></h3><p><span>Shapes with </span><code>x</code><span>, </span><code>y</code><span>, </span><code>width</code><span>, </span><code>height</code><span> or similar argument names can be dragged directly on the plot. You can also drag legends to position them (not shown).</span></p><video class="walkthrough" controls muted playsinline preload="metadata" style="width:80%;aspect-ratio:8/5" aria-label="On-Plot Direct Manipulation">
+  <source src="https://plottery.org/assets/walkthrough_videos/av1/05-direct-manipulation.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+  <source src="https://plottery.org/assets/walkthrough_videos/h264/05-direct-manipulation.mp4" type='video/mp4; codecs="avc1.640032"'>
+  <a href="https://plottery.org/assets/walkthrough_videos/h264/05-direct-manipulation.mp4">Watch On-Plot Direct Manipulation</a>
+</video><h3 id='reordering-or-hiding-layers'><span>Reordering or Hiding Layers</span></h3><p><span>Calls may be reordered or hidden (commented out) in the Layers panel.</span></p><video class="walkthrough" controls muted playsinline preload="metadata" style="width:80%;aspect-ratio:8/5" aria-label="Reordering or Hiding Layers">
+  <source src="https://plottery.org/assets/walkthrough_videos/av1/06-reordering-or-hiding-layers.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+  <source src="https://plottery.org/assets/walkthrough_videos/h264/06-reordering-or-hiding-layers.mp4" type='video/mp4; codecs="avc1.640032"'>
+  <a href="https://plottery.org/assets/walkthrough_videos/h264/06-reordering-or-hiding-layers.mp4">Watch Reordering or Hiding Layers</a>
+</video><h3 id='linking-properties-with-a-variable'><span>Linking Properties with a Variable</span></h3><p><span>Select multiple shapes with shift-click to change their properties together. To enforce the sharing permanently, click the link button to insert add single shared variable that is used for both shapes&#39; properties.</span></p><video class="walkthrough" controls muted playsinline preload="metadata" style="width:80%;aspect-ratio:8/5" aria-label="Linking Properties with a Variable">
+  <source src="https://plottery.org/assets/walkthrough_videos/av1/07-linking-properties.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+  <source src="https://plottery.org/assets/walkthrough_videos/h264/07-linking-properties.mp4" type='video/mp4; codecs="avc1.640032"'>
+  <a href="https://plottery.org/assets/walkthrough_videos/h264/07-linking-properties.mp4">Watch Linking Properties with a Variable</a>
+</video><h3 id='list-comprehensions'><span>List Comprehensions</span></h3><p><span>If you want to change item colors or sizes based on your data, Matplotlib cannot infer the colors/sizes from your data, it requires you to give it a list of the colors/sizes to plot. Click the table icon to open a list comprehension editor to help you author this transformation. Here, we set a special color for the months of </span><code>&quot;May&quot;</code><span> and </span><code>&quot;June&quot;</code><span>.</span></p><video class="walkthrough" controls muted playsinline preload="metadata" style="width:80%;aspect-ratio:8/5" aria-label="List Comprehensions">
+  <source src="https://plottery.org/assets/walkthrough_videos/av1/08-list-comprehensions.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+  <source src="https://plottery.org/assets/walkthrough_videos/h264/08-list-comprehensions.mp4" type='video/mp4; codecs="avc1.640032"'>
+  <a href="https://plottery.org/assets/walkthrough_videos/h264/08-list-comprehensions.mp4">Watch List Comprehensions</a>
+</video><h3 id='ai'><span>AI</span></h3><p><span>Provide an API key and you can use AI. AI results are previewed when you stop typing, and applied when you hit return. Hit escape to abort.</span></p><video class="walkthrough" controls muted playsinline preload="metadata" style="width:80%;aspect-ratio:8/5" aria-label="AI">
+  <source src="https://plottery.org/assets/walkthrough_videos/av1/09-ai.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+  <source src="https://plottery.org/assets/walkthrough_videos/h264/09-ai.mp4" type='video/mp4; codecs="avc1.640032"'>
+  <a href="https://plottery.org/assets/walkthrough_videos/h264/09-ai.mp4">Watch AI</a>
+</video><h3 id='multiple-plots'><span>Multiple Plots</span></h3><p><span>You can use function calls or for-loops to make multiple plots. Pick which one to show in a dropdown.</span></p><video class="walkthrough" controls muted playsinline preload="metadata" style="width:80%;aspect-ratio:8/5" aria-label="Multiple Plots">
+  <source src="https://plottery.org/assets/walkthrough_videos/av1/10-multiple-plots.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+  <source src="https://plottery.org/assets/walkthrough_videos/h264/10-multiple-plots.mp4" type='video/mp4; codecs="avc1.640032"'>
+  <a href="https://plottery.org/assets/walkthrough_videos/h264/10-multiple-plots.mp4">Watch Multiple Plots</a>
+</video><h3 id='save-as-png'><span>Save as PNG</span></h3><p><span>Save to PNG from the Edit menu. (You can also add </span><code>plt.savefig(&#39;file.png&#39;)</code><span> though it may slow down Plottery.)</span></p><video class="walkthrough" controls muted playsinline preload="metadata" style="width:80%;aspect-ratio:8/5" aria-label="Save as PNG">
+  <source src="https://plottery.org/assets/walkthrough_videos/av1/11-save-as-png.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+  <source src="https://plottery.org/assets/walkthrough_videos/h264/11-save-as-png.mp4" type='video/mp4; codecs="avc1.640032"'>
+  <a href="https://plottery.org/assets/walkthrough_videos/h264/11-save-as-png.mp4">Watch Save as PNG</a>
+</video><script>
+(() => {
+  if (!window.IntersectionObserver) return;
+  const replayDelay = 1000;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('video.walkthrough').forEach(video => {
+    let inView = false;
+    let active = false;
+    let replayTimer;
+    const play = () => video.play().catch(() => {
+      // The controls remain available if the browser blocks autoplay.
+    });
+    function update() {
+      const shouldPlay = inView && !document.hidden && !reducedMotion.matches;
+      if (shouldPlay === active) return;
+      active = shouldPlay;
+      if (active) {
+        play();
+      } else {
+        clearTimeout(replayTimer);
+        video.pause();
+      }
+    }
+    video.addEventListener('ended', () => {
+      if (active) replayTimer = setTimeout(play, replayDelay);
+    });
+    video.addEventListener('play', () => clearTimeout(replayTimer));
+    new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= 0.5;
+      update();
+    }, { threshold: 0.5 }).observe(video);
+    document.addEventListener('visibilitychange', update);
+    reducedMotion.addEventListener('change', update);
+  });
+})();
+</script><h2 id='development'><span>Development</span></h2><p><span>See </span><code>DEVELOPING.md</code><span>.</span></p></div></div>
 </body>
 </html>
