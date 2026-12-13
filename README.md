@@ -1,22 +1,21 @@
-# Plottery: Graphical Editing for Matplotlib
+<h1 style="border:none;text-align: center;margin-bottom:0">
+  <img src="https://plottery.org/assets/plottery-logo.svg" title="Plottery" alt="Plottery" style="height:80px">
+</h1>
+<p style="text-align:center;font-size:29px;margin:0">Graphical Editing for Matplotlib</p>
+<p style="text-align:center;">
+<a href="https://plottery.org/assets/Plottery-%20A%20Code-Integrated%20GUI%20for%20Matplotlib%20Preprint%20with%20Appendix.pdf">Paper</a> · <a href="https://plottery.org/assets/Plottery%20Video%20Figure.mp4">5min Video Figure</a> · <a href="https://plottery.org/assets/Plottery-%20A%20Code-Integrated%20GUI%20for%20Matplotlib%20Appendix.pdf">Appendix</a> · <a href="https://doi.org/10.17605/OSF.IO/DBU3C">Study Replication Package</a>
+</p>
 
-[Paper](https://plottery.org/assets/Plottery-%20A%20Code-Integrated%20GUI%20for%20Matplotlib%20Preprint%20with%20Appendix.pdf) · [5min Video Figure](https://plottery.org/assets/Plottery%20Video%20Figure.mp4) · [Appendix](https://plottery.org/assets/Plottery-%20A%20Code-Integrated%20GUI%20for%20Matplotlib%20Appendix.pdf) · [Study Replication Package](https://doi.org/10.17605/OSF.IO/DBU3C)
 
-```
-$ pip install plottery-ui
-```
+<video controls style="width:80%"><source src="https://plottery.org/assets/Plottery%20Video%20Figure.mp4" type="video/mp4"></video>
 
-Plottery is an in-notebook graphical interface for Matplotlib (MPL). Instead of a static image, with Plottery `plt.show()` produces a rich graphical interface that lets you add plot elements, drag and resize shapes, tweak plot arguments with live preview, and prompt an LLM to make changes. All changes are written to the code live—the code is the ground truth—and code editing is supported at any time.
+Plottery is an in-notebook graphical interface for Matplotlib. Instead of a static image, with Plottery `plt.show()` produces a rich graphical interface that lets you add plot elements, drag and resize shapes, tweak plot arguments with live preview, and prompt an LLM to make changes. All changes are written to the code live—the code is the ground truth—and code editing is supported at any time.
 
 Plottery is described in our paper...
 
 > Brian Hempel, Ruanqianqian (Lisa) Huang, Devamardeep Hayatpur, Sorin Lerner, and Haijun Xia. *Plottery: A Code-Integrated GUI for Matplotlib.* VL/HCC 2026.
 
-...but should also be plausibly usable. See install instructions below.
-
-## Video Figure From Paper
-
-<video controls><source src="https://plottery.org/assets/Plottery%20Video%20Figure.mp4" type="video/mp4"></video>
+...and won Best Paper. Despite being research software, it should be plausibly usable. See install instructions below.
 
 ## Install
 
@@ -24,11 +23,169 @@ Plottery is described in our paper...
 pip install plottery-ui
 ```
 
-Install it into the environment you run Jupyter from (JupyterLab 4 or Notebook 7). To install JupyterLab along with it, use `pip install "plottery-ui[lab]"`. Then start Jupyter and any cell that calls `plt.show()` shows the Plottery UI. The **Plottery** toggle in the notebook toolbar turns it off.
+Install it into the environment you run Jupyter from (JupyterLab 4 or Notebook 7). To install JupyterLab along with it, use `pip install "plottery-ui[lab]"`. Then start Jupyter and any cell that calls `plt.show()` shows the Plottery interface. The "Plottery" toggle in the notebook toolbar turns Plottery's interface off.
 
 If your notebook's kernel runs in a different Python environment than Jupyter itself, install `plottery-ui` into the kernel's environment too. Otherwise plots appear as ordinary Matplotlib images, with a message saying so.
 
-To avoid having to type your LLM provider's API key on the front-end, set an LLM API key (e.g. `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`) in the environment you start Jupyter from.
+Plottery's interface lets you enter API keys for AI usage. To avoid having to type your LLM provider's API key on the front-end, you can optionally set one or more of these in the environment you start Jupyter from:
+
+`ANTHROPIC_API_KEY`
+`AWS_BEARER_TOKEN_BEDROCK`
+`CEREBRAS_API_KEY`
+`GEMINI_API_KEY` (or `GOOGLE_API_KEY`)
+`OPENAI_API_KEY`
+`OPENROUTER_API_KEY`
+
+The overall best balance of speed and correctness is probably Haiku 5.5 with thinking set to "none". [Cerebras models](https://inference-docs.cerebras.ai/models/overview) are even faster, but with occasional mistakes.
+
+## Walkthrough
+
+### New Plot
+
+Click the "New Plot" button in the interface to add the necessary imports and a cell with a blank plot. (Imports already present in your notebook will not be added.)
+
+<video class="walkthrough" controls muted playsinline preload="metadata" style="width:80%;aspect-ratio:8/5" aria-label="New Plot">
+  <source src="https://plottery.org/assets/walkthrough_videos/av1/01-new-plot.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+  <source src="https://plottery.org/assets/walkthrough_videos/h264/01-new-plot.mp4" type='video/mp4; codecs="avc1.640032"'>
+  <a href="https://plottery.org/assets/walkthrough_videos/h264/01-new-plot.mp4">Watch New Plot</a>
+</video>
+
+### Adding Chart Elements
+
+Click the buttons on the plot to add new chart elements like titles, plotting functions, and annotations.
+
+<video class="walkthrough" controls muted playsinline preload="metadata" style="width:80%;aspect-ratio:8/5" aria-label="Adding Chart Elements">
+  <source src="https://plottery.org/assets/walkthrough_videos/av1/02-adding-chart-elements.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+  <source src="https://plottery.org/assets/walkthrough_videos/h264/02-adding-chart-elements.mp4" type='video/mp4; codecs="avc1.640032"'>
+  <a href="https://plottery.org/assets/walkthrough_videos/h264/02-adding-chart-elements.mp4">Watch Adding Chart Elements</a>
+</video>
+
+### Binding Data
+
+Plottery suggests possible values for function call arguments, so you can quickly bind your data to the plotting functions. You can also write ordinary code for any argument, to, for examples, compute a mean.
+
+<video class="walkthrough" controls muted playsinline preload="metadata" style="width:80%;aspect-ratio:8/5" aria-label="Binding Data">
+  <source src="https://plottery.org/assets/walkthrough_videos/av1/03-binding-data.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+  <source src="https://plottery.org/assets/walkthrough_videos/h264/03-binding-data.mp4" type='video/mp4; codecs="avc1.640032"'>
+  <a href="https://plottery.org/assets/walkthrough_videos/h264/03-binding-data.mp4">Watch Binding Data</a>
+</video>
+
+### Setting Properties
+
+You can quickly set visual properties through the Properties panel. Your code is immediately updated and the result immediately shown.
+
+<video class="walkthrough" controls muted playsinline preload="metadata" style="width:80%;aspect-ratio:8/5" aria-label="Setting Properties">
+  <source src="https://plottery.org/assets/walkthrough_videos/av1/04-setting-properties.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+  <source src="https://plottery.org/assets/walkthrough_videos/h264/04-setting-properties.mp4" type='video/mp4; codecs="avc1.640032"'>
+  <a href="https://plottery.org/assets/walkthrough_videos/h264/04-setting-properties.mp4">Watch Setting Properties</a>
+</video>
+
+### On-Plot Direct Manipulation
+
+Shapes with `x`, `y`, `width`, `height` or similar argument names can be dragged directly on the plot. You can also drag legends to position them (not shown).
+
+<video class="walkthrough" controls muted playsinline preload="metadata" style="width:80%;aspect-ratio:8/5" aria-label="On-Plot Direct Manipulation">
+  <source src="https://plottery.org/assets/walkthrough_videos/av1/05-direct-manipulation.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+  <source src="https://plottery.org/assets/walkthrough_videos/h264/05-direct-manipulation.mp4" type='video/mp4; codecs="avc1.640032"'>
+  <a href="https://plottery.org/assets/walkthrough_videos/h264/05-direct-manipulation.mp4">Watch On-Plot Direct Manipulation</a>
+</video>
+
+### Reordering or Hiding Layers
+
+Calls may be reordered or hidden (commented out) in the Layers panel.
+
+<video class="walkthrough" controls muted playsinline preload="metadata" style="width:80%;aspect-ratio:8/5" aria-label="Reordering or Hiding Layers">
+  <source src="https://plottery.org/assets/walkthrough_videos/av1/06-reordering-or-hiding-layers.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+  <source src="https://plottery.org/assets/walkthrough_videos/h264/06-reordering-or-hiding-layers.mp4" type='video/mp4; codecs="avc1.640032"'>
+  <a href="https://plottery.org/assets/walkthrough_videos/h264/06-reordering-or-hiding-layers.mp4">Watch Reordering or Hiding Layers</a>
+</video>
+
+### Linking Properties with a Variable
+
+Select multiple shapes with shift-click to change their properties together. To enforce the sharing permanently, click the link button to insert add single shared variable that is used for both shapes' properties.
+
+<video class="walkthrough" controls muted playsinline preload="metadata" style="width:80%;aspect-ratio:8/5" aria-label="Linking Properties with a Variable">
+  <source src="https://plottery.org/assets/walkthrough_videos/av1/07-linking-properties.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+  <source src="https://plottery.org/assets/walkthrough_videos/h264/07-linking-properties.mp4" type='video/mp4; codecs="avc1.640032"'>
+  <a href="https://plottery.org/assets/walkthrough_videos/h264/07-linking-properties.mp4">Watch Linking Properties with a Variable</a>
+</video>
+
+### List Comprehensions
+
+If you want to change item colors or sizes based on your data, Matplotlib cannot infer the colors/sizes from your data, it requires you to give it a list of the colors/sizes to plot. Click the table icon to open a list comprehension editor to help you author this transformation. Here, we set a special color for the months of `"May"` and `"June"`.
+
+<video class="walkthrough" controls muted playsinline preload="metadata" style="width:80%;aspect-ratio:8/5" aria-label="List Comprehensions">
+  <source src="https://plottery.org/assets/walkthrough_videos/av1/08-list-comprehensions.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+  <source src="https://plottery.org/assets/walkthrough_videos/h264/08-list-comprehensions.mp4" type='video/mp4; codecs="avc1.640032"'>
+  <a href="https://plottery.org/assets/walkthrough_videos/h264/08-list-comprehensions.mp4">Watch List Comprehensions</a>
+</video>
+
+### AI
+
+Provide an API key and you can use AI. AI results are previewed when you stop typing, and applied when you hit return. Hit escape to abort.
+
+<video class="walkthrough" controls muted playsinline preload="metadata" style="width:80%;aspect-ratio:8/5" aria-label="AI">
+  <source src="https://plottery.org/assets/walkthrough_videos/av1/09-ai.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+  <source src="https://plottery.org/assets/walkthrough_videos/h264/09-ai.mp4" type='video/mp4; codecs="avc1.640032"'>
+  <a href="https://plottery.org/assets/walkthrough_videos/h264/09-ai.mp4">Watch AI</a>
+</video>
+
+### Multiple Plots
+
+You can use function calls or for-loops to make multiple plots. Pick which one to show in a dropdown.
+
+<video class="walkthrough" controls muted playsinline preload="metadata" style="width:80%;aspect-ratio:8/5" aria-label="Multiple Plots">
+  <source src="https://plottery.org/assets/walkthrough_videos/av1/10-multiple-plots.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+  <source src="https://plottery.org/assets/walkthrough_videos/h264/10-multiple-plots.mp4" type='video/mp4; codecs="avc1.640032"'>
+  <a href="https://plottery.org/assets/walkthrough_videos/h264/10-multiple-plots.mp4">Watch Multiple Plots</a>
+</video>
+
+### Save as PNG
+
+Save to PNG from the Edit menu. (You can also add `plt.savefig('file.png')` though it may slow down Plottery.)
+
+<video class="walkthrough" controls muted playsinline preload="metadata" style="width:80%;aspect-ratio:8/5" aria-label="Save as PNG">
+  <source src="https://plottery.org/assets/walkthrough_videos/av1/11-save-as-png.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+  <source src="https://plottery.org/assets/walkthrough_videos/h264/11-save-as-png.mp4" type='video/mp4; codecs="avc1.640032"'>
+  <a href="https://plottery.org/assets/walkthrough_videos/h264/11-save-as-png.mp4">Watch Save as PNG</a>
+</video>
+
+<script>
+(() => {
+  if (!window.IntersectionObserver) return;
+  const replayDelay = 1000;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('video.walkthrough').forEach(video => {
+    let inView = false;
+    let active = false;
+    let replayTimer;
+    const play = () => video.play().catch(() => {
+      // The controls remain available if the browser blocks autoplay.
+    });
+    function update() {
+      const shouldPlay = inView && !document.hidden && !reducedMotion.matches;
+      if (shouldPlay === active) return;
+      active = shouldPlay;
+      if (active) {
+        play();
+      } else {
+        clearTimeout(replayTimer);
+        video.pause();
+      }
+    }
+    video.addEventListener('ended', () => {
+      if (active) replayTimer = setTimeout(play, replayDelay);
+    });
+    video.addEventListener('play', () => clearTimeout(replayTimer));
+    new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= 0.5;
+      update();
+    }, { threshold: 0.5 }).observe(video);
+    document.addEventListener('visibilitychange', update);
+    reducedMotion.addEventListener('change', update);
+  });
+})();
+</script>
 
 ## Development
 
