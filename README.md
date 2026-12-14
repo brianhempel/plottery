@@ -11,11 +11,11 @@
 
 
 
-Plottery is an in-notebook graphical interface for Matplotlib. Instead of a static image, with Plottery `plt.show()` produces a rich graphical interface that lets you add plot elements, drag and resize shapes, tweak plot arguments with live preview, and prompt an LLM to make changes. All changes are written to the code live—the code is the ground truth—and code editing is supported at any time.
+**Plottery is an in-notebook graphical interface for Matplotlib.** Instead of a static image, with Plottery `plt.show()` produces a rich graphical interface that lets you add plot elements, drag and resize shapes, tweak plot arguments with live preview, and prompt an LLM to make changes. All changes are written to the code live—the code is the ground truth—and code editing is supported at any time.
 
 Plottery is described in our paper...
 
-> Brian Hempel, Ruanqianqian (Lisa) Huang, Devamardeep Hayatpur, Sorin Lerner, and Haijun Xia. *Plottery: A Code-Integrated GUI for Matplotlib.* VL/HCC 2026.
+- Brian Hempel, Ruanqianqian (Lisa) Huang, Devamardeep Hayatpur, Sorin Lerner, and Haijun Xia. [Plottery: A Code-Integrated GUI for Matplotlib](https://plottery.org/assets/Plottery-%20A%20Code-Integrated%20GUI%20for%20Matplotlib%20Preprint%20with%20Appendix.pdf). VL/HCC 2026.
 
 ...and won Best Paper. Despite being research software, it should be plausibly usable. See install instructions below.
 
@@ -231,4 +231,4 @@ See [`DEVELOPING.md`](https://github.com/brianhempel/plottery/blob/main/DEVELOPI
 
 ## Acknowledgments
 
-🇺🇸 Proudly made in the USA. Work on Plottery was supported by U.S. National Science Foundation (NSF) Grants No. 2432644 "Direct Manipulation for Everyday Programming" and No. 2107397 "Human-Centric Program Synthesis". If you are a U.S. taxpayer, we extend our thanks, and we hope you feel that Plottery and research projects like it are a worthy use of your tax dollars. (Note that as of 2026, the NSF accounts for 0.12% of the U.S. federal budget. In comparison, debt interest payments account for 14.2%.)
+🇺🇸 Proudly made in the USA at the University of California San Diego. Work on Plottery was supported by U.S. National Science Foundation (NSF) Grants No. 2432644 "Direct Manipulation for Everyday Programming" and No. 2107397 "Human-Centric Program Synthesis". If you are a U.S. taxpayer, we extend our thanks, and we hope you feel that Plottery and research projects like it are a worthy use of your tax dollars. (As of 2026, the NSF accounts for 0.12% of the U.S. federal budget. In comparison, government debt interest payments account for 14.2%.)
