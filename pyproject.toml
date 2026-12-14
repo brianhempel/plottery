@@ -33,7 +33,7 @@ classifiers = [
 dependencies = [
     "ipykernel",
     "ipython",
-    "matplotlib>=3.11",
+    "matplotlib>=3.10",
     "matplotlib-inline",
     "mypy>=2.2,<2.4",  # plottery uses mypy internals (fine-grained incremental builds)
     "numpy",

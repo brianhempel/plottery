@@ -20,6 +20,7 @@ from matplotlib.container import BarContainer, ErrorbarContainer, StemContainer
 from matplotlib.patches import FancyArrow, Polygon, Rectangle, StepPatch, Wedge
 from matplotlib.quiver import Barbs, Quiver
 from matplotlib.colors import Colormap, Normalize
+from matplotlib.colorizer import Colorizer
 from matplotlib.axes._secondary_axes import SecondaryAxis
 from matplotlib.collections import (
     EventCollection,
@@ -486,6 +487,7 @@ class Axes(_AxesBase):
         rotatelabels: bool = False,
         *,
         normalize: bool = True,
+        hatch: str | Iterable[str] | None = None,
     ) -> tuple[list[Wedge], list[Text], list[Text]]: ...
     def errorbar(
         self,
@@ -512,6 +514,7 @@ class Axes(_AxesBase):
         notch: bool = False,
         sym: Literal['b+'] | MarkerStrs | SingleLetterColorStrs | str = ...,
         vert: bool = True,
+        orientation: Literal["vertical", "horizontal"] = "vertical",
         whis: float | Tuple[Literal[5], Literal[95]] | Tuple[float, float] = 1.5,
         bootstrap: int = ...,
         usermedians: ArrayLike = ...,
@@ -536,6 +539,7 @@ class Axes(_AxesBase):
         meanprops=...,
         whiskerprops: Line2DProps = ...,
         zorder: float = 2,
+        label: Iterable[str] | None = None,
     ) -> dict[str, list[Line2D]]: ...
     def bxp(
         self,
@@ -543,6 +547,7 @@ class Axes(_AxesBase):
         positions: ArrayLike = ...,
         widths: float | ArrayLike | None = None,
         vert: bool = True,
+        orientation: Literal["vertical", "horizontal"] = "vertical",
         patch_artist: bool = False,
         shownotches: bool = False,
         showmeans: bool = False,
@@ -559,6 +564,7 @@ class Axes(_AxesBase):
         manage_ticks: bool = True,
         zorder: float = 2,
         capwidths: float | ArrayLike | None = None,
+        label: Iterable[str] | None = None,
     ) -> dict[str, list[Line2D]]: ...
     def scatter(
         self,
@@ -574,6 +580,7 @@ class Axes(_AxesBase):
         alpha: float | None = None,
         linewidths: float | Iterable[float] = ...,
         edgecolors: ColorType | Iterable[ColorType] | Literal['face', 'none'] | None = ...,
+        colorizer: Colorizer | None = None,
         plotnonfinite: bool = False,
         **kwargs: CollectionProps,
     ) -> PathCollection: ...
@@ -597,6 +604,7 @@ class Axes(_AxesBase):
         reduce_C_function=...,
         mincnt: int | None = None,
         marginals: bool = False,
+        colorizer: Colorizer | None = None,
         **kwargs,
     ) -> PolyCollection: ...
     def arrow(
@@ -638,10 +646,11 @@ class Axes(_AxesBase):
         alpha: float | ArrayLike = ...,
         vmin: float = ...,
         vmax: float = ...,
+        colorizer: Colorizer | None = None,
         origin: Literal["upper", "lower"] = ...,
         extent: Iterable[float] = ...,
         *,
-        interpolation_stage: Literal["data", "rgba"] = ...,
+        interpolation_stage: Literal["data", "rgba", "auto"] = ...,
         filternorm: bool = True,
         filterrad: float = 4,
         resample: bool = ...,
@@ -657,6 +666,7 @@ class Axes(_AxesBase):
         cmap: CmapType = ...,
         vmin: float | None = None,
         vmax: float | None = None,
+        colorizer: Colorizer | None = None,
         **kwargs,
     ) -> Collection: ...
     def pcolormesh(
@@ -667,6 +677,7 @@ class Axes(_AxesBase):
         cmap: CmapType = ...,
         vmin: float | None = None,
         vmax: float | None = None,
+        colorizer: Colorizer | None = None,
         shading: Literal["flat", "nearest", "gouraud", "auto"] = ...,
         antialiased=...,
         **kwargs,
@@ -679,6 +690,7 @@ class Axes(_AxesBase):
         cmap: CmapType = ...,
         vmin: float | None = None,
         vmax: float | None = None,
+        colorizer: Colorizer | None = None,
         **kwargs,
     ) -> tuple[AxesImage, PcolorImage, QuadMesh]: ...
     def contour(self, *args, **kwargs) -> QuadContourSet: ...
@@ -734,6 +746,16 @@ class Axes(_AxesBase):
         fill: bool = False,
         **kwargs,
     ) -> StepPatch: ...
+    def ecdf(
+        self,
+        x: ArrayLike,
+        weights: ArrayLike | None = None,
+        *,
+        complementary: bool = False,
+        orientation: Literal["vertical", "horizontal"] = "vertical",
+        compress: bool = False,
+        **kwargs: Line2DProps,
+    ) -> Line2D: ...
     def hist2d(
         self,
         x,
@@ -861,6 +883,7 @@ class Axes(_AxesBase):
         dataset: ArrayLike,
         positions: ArrayLike = ...,
         vert: bool = True,
+        orientation: Literal["vertical", "horizontal"] = "vertical",
         widths: ArrayLike | float = 0.5,
         showmeans: bool = False,
         showextrema: bool = True,
@@ -868,16 +891,19 @@ class Axes(_AxesBase):
         quantiles: ArrayLike | None = None,
         points: int = 100,
         bw_method: str | Scalar | Callable | None = None,
+        side: Literal["both", "low", "high"] = "both",
     ) -> dict[str, Collection]: ...
     def violin(
         self,
         vpstats: Iterable[dict],
         positions: ArrayLike = ...,
         vert: bool = True,
+        orientation: Literal["vertical", "horizontal"] = "vertical",
         widths: ArrayLike | float = 0.5,
         showmeans: bool = False,
         showextrema: bool = True,
         showmedians: bool = False,
+        side: Literal["both", "low", "high"] = "both",
     ) -> dict[str, Collection]: ...
     table = table_table
     stackplot = ...

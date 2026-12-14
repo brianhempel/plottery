@@ -18,6 +18,7 @@ from .container import BarContainer, ErrorbarContainer, StemContainer
 from .patches import Polygon, FancyArrow
 from .quiver import Quiver
 from .colors import Colormap, Normalize
+from .colorizer import Colorizer
 from .backend_bases import FigureCanvasBase, MouseButton, FigureManagerBase
 from .collections import (
     LineCollection,
@@ -538,6 +539,7 @@ def boxplot(
     notch: bool = ...,
     sym: str = ...,
     vert: bool = ...,
+    orientation: Literal["vertical", "horizontal"] = ...,
     whis: float = ...,
     positions: ArrayLike = ...,
     widths: float | ArrayLike = ...,
@@ -551,7 +553,8 @@ def boxplot(
     showbox=...,
     showfliers=...,
     boxprops=...,
-    labels: Sequence = ...,
+    tick_labels: Sequence[str] = ...,
+    labels: Sequence = ...,  # deprecated
     flierprops=...,
     medianprops=...,
     meanprops=...,
@@ -561,6 +564,7 @@ def boxplot(
     autorange: bool = ...,
     zorder: float = ...,
     capwidths=...,
+    label: Sequence[str] | None = ...,
     *,
     data=...
 ) -> dict: ...
@@ -681,6 +685,7 @@ def hexbin(
     reduce_C_function=...,
     mincnt: int = ...,
     marginals: bool = ...,
+    colorizer: Colorizer | None = ...,
     *,
     data=...,
     **kwargs
@@ -715,6 +720,16 @@ def stairs(
     data=...,
     **kwargs
 ): ...
+def ecdf(
+    x: ArrayLike,
+    weights: ArrayLike | None = ...,
+    *,
+    complementary: bool = ...,
+    orientation: Literal["vertical", "horizontal"] = ...,
+    compress: bool = ...,
+    data=...,
+    **kwargs
+) -> Line2D: ...
 def hist2d(
     x,
     y,
@@ -748,10 +763,11 @@ def imshow(
     alpha: float | ArrayLike = ...,
     vmin: float = ...,
     vmax: float = ...,
+    colorizer: Colorizer | None = ...,
     origin: Literal["upper", "lower"] = ...,
     extent: Sequence[float] = ...,
     *,
-    interpolation_stage: Literal["data", "rgba"] = ...,
+    interpolation_stage: Literal["data", "rgba", "auto"] = ...,
     filternorm: bool = ...,
     filterrad: float = ...,
     resample: bool = ...,
@@ -787,6 +803,7 @@ def pcolor(
     cmap: CmapType = ...,
     vmin: float = ...,
     vmax: float = ...,
+    colorizer: Colorizer | None = ...,
     data=...,
     **kwargs
 ) -> Collection: ...
@@ -797,6 +814,7 @@ def pcolormesh(
     cmap: CmapType = ...,
     vmin: float = ...,
     vmax: float = ...,
+    colorizer: Colorizer | None = ...,
     shading: Literal["flat", "nearest", "gouraud", "auto"] = ...,
     antialiased=...,
     data=...,
@@ -832,6 +850,7 @@ def pie(
     rotatelabels: bool = ...,
     *,
     normalize: bool = ...,
+    hatch: str | Sequence[str] | None = ...,
     data=...
 ): ...
 def plot(*args, scalex=..., scaley=..., data=..., **kwargs) -> list: ...
@@ -878,6 +897,7 @@ def scatter(
     linewidths: float | ArrayLike = ...,
     *,
     edgecolors: ColorType | Sequence[ColorType] = ...,
+    colorizer: Colorizer | None = ...,
     plotnonfinite: bool = ...,
     data=...,
     **kwargs
@@ -1009,6 +1029,7 @@ def violinplot(
     dataset: ArrayLike,
     positions: ArrayLike = ...,
     vert: bool = ...,
+    orientation: Literal["vertical", "horizontal"] = ...,
     widths: ArrayLike = ...,
     showmeans: bool = ...,
     showextrema: bool = ...,
@@ -1016,6 +1037,7 @@ def violinplot(
     quantiles: ArrayLike = ...,
     points: int = ...,
     bw_method: str | Scalar | Callable = ...,
+    side: Literal["both", "low", "high"] = ...,
     *,
     data=...
 ) -> dict: ...

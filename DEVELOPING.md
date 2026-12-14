@@ -160,7 +160,7 @@ There are roughly three technical parts.
 | `src/plottery/python-type-stubs-main/`            | Our fork of Microsoft's `.pyi` type stubs (matplotlib, numpy, etc.). These determine the arguments in the Properties panel for each MPL call. |
 | `vite.config.js`, `tsconfig.json`, `package.json` | Frontend build + the `npm run` scripts that install/enable the extensions. |
 | `pyproject.toml`, `scripts/release/`              | The `plottery-ui` PyPI package and the scripts that build, check, and publish it (see Releasing to PyPI above). |
-| `requirements.txt`                                | Python deps for development. Only `mypy` is capped, to tested minors (Plottery drives mypy's internal, unstable API). `matplotlib>=3.11` because the bundled stubs and method tables describe 3.11; newer versions work with slightly-off types. |
+| `requirements.txt`                                | Python deps for development. Only `mypy` is capped, to tested minors (Plottery drives mypy's internal, unstable API). |
 | `src/see.py`                                      | `See(...)` — a dev-only HTML object inspector for poking at values in the notebook. Not part of the product flow. |
 | `src/*.ipynb`, `study_2_*/`, `*.rb`               | Demo notebooks and user-study data/analysis. Not part of the tool. |
 
