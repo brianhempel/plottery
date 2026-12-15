@@ -442,7 +442,9 @@ def regions2(artist, fig_px_axes_px_axes_unit_bounds, renderer, artist_ids_that_
             if len(offsets_clean) == 0:
                 my_geom = None
             else:
-                px_coords = path_collection.axes.transData.transform(offsets_clean)
+                # The offsets are in the collection's own offset coordinates: data coordinates for
+                # ax.scatter, but the legend box's for a legend's scatter swatch (whose .axes may be None).
+                px_coords = path_collection.get_offset_transform().transform(offsets_clean)
                 # print(np.asarray(px_coords))
                 # print(px_coords)
 
