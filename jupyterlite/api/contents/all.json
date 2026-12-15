@@ -2,15 +2,15 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-14T22:00:16.033176Z",
+      "created": "2026-12-15T01:12:32.257768Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-14T22:00:16.033176Z",
+      "last_modified": "2026-12-15T01:12:16.893126Z",
       "mimetype": "text/csv",
-      "name": "sample.csv",
-      "path": "sample.csv",
-      "size": 50,
+      "name": "penguins.csv",
+      "path": "penguins.csv",
+      "size": 13478,
       "type": "file",
       "writable": true
     },
@@ -20,11 +20,11 @@
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-14T22:00:16.032979Z",
+      "last_modified": "2026-12-15T02:09:58.720847Z",
       "mimetype": null,
       "name": "Try.ipynb",
       "path": "Try.ipynb",
-      "size": 1867,
+      "size": 3311,
       "type": "notebook",
       "writable": true
     }
@@ -33,7 +33,7 @@
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-14T22:00:17.257629Z",
+  "last_modified": "2026-12-15T02:09:58.720847Z",
   "mimetype": null,
   "name": "",
   "path": "",
