@@ -21,7 +21,7 @@
       },
       {
         "extension": "./extension",
-        "load": "static/remoteEntry.c7f4dc74913c2142.js",
+        "load": "static/remoteEntry.c72af6df112818b9.js",
         "name": "plottery_jupyter"
       }
     ],

@@ -464,20 +464,23 @@
     },
     "plottery-ui": {
       "name": "plottery-ui",
-      "version": "1.2.1",
-      "file_name": "plottery_ui-1.2.1-py3-none-any.whl",
+      "version": "1.2.2",
+      "file_name": "plottery_ui-1.2.2-py3-none-any.whl",
       "imports": [
         "plottery"
       ],
       "install_dir": "site",
       "package_type": "package",
       "depends": [
-        "mypy",
+        "ipykernel",
+        "ipython",
+        "matplotlib-inline",
         "matplotlib",
-        "shapely",
-        "ipykernel"
+        "mypy",
+        "numpy",
+        "shapely"
       ],
-      "sha256": "f3f4bdefa4a3bd4f478e3981f1ef8fa7baedb4c57aa7ffd78de2edb74f304be0"
+      "sha256": "b8aff8448b1e3a63d4adb9d2b747e4a1ff9a54c744d79e081fcb6a84702eb1dc"
     },
     "prompt-toolkit": {
       "depends": [

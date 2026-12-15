@@ -1,6 +1,6 @@
 {
   "name": "plottery_jupyter",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "A graphical and AI interface for Matplotlib.",
   "homepage": "https://github.com/brianhempel/plottery",
   "license": "MIT",
@@ -9,7 +9,7 @@
     "extension": true,
     "outputDir": "labextension",
     "_build": {
-      "load": "static/remoteEntry.c7f4dc74913c2142.js",
+      "load": "static/remoteEntry.c72af6df112818b9.js",
       "extension": "./extension"
     }
   },
