@@ -3,8 +3,9 @@
 </h1>
 <p style="text-align:center;font-size:29px;margin:0">Graphical Editing for Matplotlib</p>
 <p style="text-align:center;">
-<a href="#install">Install</a> · <a href="#walkthrough">Walkthrough</a> · <a href="https://plottery.org/assets/Plottery-%20A%20Code-Integrated%20GUI%20for%20Matplotlib%20Preprint%20with%20Appendix.pdf">Paper</a> · <a href="https://plottery.org/assets/Plottery%20Video%20Figure.mp4">5min Video Figure</a> · <a href="https://plottery.org/assets/Plottery-%20A%20Code-Integrated%20GUI%20for%20Matplotlib%20Appendix.pdf">Appendix</a> · <a href="https://doi.org/10.17605/OSF.IO/DBU3C">Study Replication Package</a>
+<a href="#install">Install</a> · <a href="#walkthrough">Walkthrough</a> · <a href="https://plottery.org/jupyterlite/">Use Online in Browser</a> · <a href="https://plottery.org/assets/Plottery-%20A%20Code-Integrated%20GUI%20for%20Matplotlib%20Preprint%20with%20Appendix.pdf">Paper</a> · <a href="https://plottery.org/assets/Plottery%20Video%20Figure.mp4">5min Video Figure</a> · <a href="https://plottery.org/assets/Plottery-%20A%20Code-Integrated%20GUI%20for%20Matplotlib%20Appendix.pdf">Appendix</a> · <a href="https://doi.org/10.17605/OSF.IO/DBU3C">Study Replication Package</a>
 </p>
+
 
 
 <video controls style="width:90%"><source src="https://plottery.org/assets/Plottery%20Video%20Figure.mp4" type="video/mp4"></video>
@@ -19,15 +20,27 @@ Plottery is described in our paper...
 
 ...and won Best Paper. Despite being research software, it should be plausibly usable. See install instructions below.
 
+## Try Online
+
+Try Plottery online at https://plottery.org/jupyterlite/. The app runs JupyterLite and Python entirely in your browser, and you can upload your own data if you like ("upload" in name only—the data stays on your computer).
+
 ## Install
+
+On the terminal:
 
 ```
 pip install plottery-ui
 ```
 
-Install it into the environment you run Jupyter from (JupyterLab 4 or Notebook 7). To install JupyterLab along with it, use `pip install "plottery-ui[lab]"`. Then start Jupyter and any cell that calls `plt.show()` shows the Plottery interface. The "Plottery" toggle in the notebook toolbar turns Plottery's interface off.
+Or, from inside Jupyter (to ensure you install to the right Python environment), run a cell with the following...
 
-If your notebook's kernel runs in a different Python environment than Jupyter itself, install `plottery-ui` into the kernel's environment too. Otherwise plots appear as ordinary Matplotlib images, with a message saying so.
+```
+%pip install plottery-ui
+```
+
+...then reload your browser. You may or may not need to restart the kernel too.
+
+Any cell that calls `plt.show()` shows the Plottery interface. The "Plottery" toggle in the notebook toolbar turns Plottery's interface off.
 
 Plottery's interface lets you enter API keys for AI usage. To avoid having to type your LLM provider's API key on the front-end, you can optionally set one or more of these in the environment you start Jupyter from:
 
