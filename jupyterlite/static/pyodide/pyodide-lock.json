@@ -480,7 +480,7 @@
         "numpy",
         "shapely"
       ],
-      "sha256": "b8aff8448b1e3a63d4adb9d2b747e4a1ff9a54c744d79e081fcb6a84702eb1dc"
+      "sha256": "edc867c0a37849c3b0e7826c7bbf5e512113dc6cae55b02f3929f5e8593ec96c"
     },
     "prompt-toolkit": {
       "depends": [
