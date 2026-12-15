@@ -79,8 +79,12 @@ class Timer:
 
 plottery_trivial_names = set(dir(object())) # stuff like __class__, __doc__, etc.
 
+# In a browser-only Pyodide kernel (the JupyterLite demo), the working directory is the user's
+# file browser, so mypy's temp file and cache go in /tmp there instead.
+in_pyodide = sys.platform == "emscripten"
+
 # File path that the notebook code will be written to for mypy
-notebook_as_code_file_path = "__plottery_mypy_temp.py"
+notebook_as_code_file_path = "/tmp/__plottery_mypy_temp.py" if in_pyodide else "__plottery_mypy_temp.py"
 notebook_as_code_module_name = os.path.splitext(os.path.basename(notebook_as_code_file_path))[0]
 
 
@@ -144,6 +148,8 @@ def do_mypy_inference(code):
             import_lineset = import_lineset_in(code)
             sources, options = mypy.main.process_options([notebook_as_code_file_path])
 
+            if in_pyodide:
+                options.cache_dir = "/tmp/plottery-mypy"
             options.incremental = True
             options.preserve_asts = True
             options.strict_optional = True
@@ -2258,14 +2264,14 @@ class RootProvenanceTagger:
         return out
 
 
-IPython.get_ipython().kernel.shell.ast_transformers = [RootProvenanceTagger()]
+IPython.get_ipython().ast_transformers = [RootProvenanceTagger()]
 
 
 # The extensions' global Plottery on/off toolbar toggle calls this. Off means the notebook runs as
 # ordinary matplotlib: no provenance tagging of every call, and pyplot's interactive mode back on
 # so figures auto-display at the end of a cell like normal (we turn it off at import, see top).
 def set_enabled(enabled):
-    shell = IPython.get_ipython().kernel.shell
+    shell = IPython.get_ipython()
     others = [t for t in shell.ast_transformers if type(t).__name__ != "RootProvenanceTagger"]
     if enabled:
         shell.ast_transformers = [RootProvenanceTagger()] + others

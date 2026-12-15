@@ -103,6 +103,27 @@ password = pypi-...
 
 PyPI never lets you reuse a version number, even after deleting a release, so a broken upload means bumping the version (step 1) and starting over.
 
+## Updating the browser-only demo (plottery.org)
+
+plottery.org hosts a [JupyterLite](https://jupyterlite.readthedocs.io/) demo that runs Plottery entirely in the browser, on a Pyodide (WebAssembly) Python kernel. Its built site lives in `jupyterlite/` on the `gh-pages` branch, conventionally a second clone named `plottery.org` next to this one (see that branch's README). To put this checkout's Plottery into it:
+
+```bash
+scripts/update_jupyterlite.sh                       # updates ../plottery.org/jupyterlite
+scripts/update_jupyterlite.sh --lite DIR            # or another JupyterLite site
+scripts/update_jupyterlite.sh --wheel dist/X.whl    # use an already-built wheel instead of building one
+```
+
+The script builds a wheel (like `scripts/release/2_build.sh`, but straight from the source tree) and copies it into the site:
+- `static/pyodide/plottery_ui-*.whl`, updating its version, file name, sha256 and dependency list in `pyodide-lock.json`;
+- the labextension into `extensions/plottery_jupyter/`, updating its `remoteEntry.*.js` name in `jupyter-lite.json`.
+
+It also refreshes `api/contents/all.json` (JupyterLite's listing of the demo's `files/`, e.g. `Try.ipynb` and `penguins.csv`). It commits nothing: try the site with `python3 -m http.server` in `jupyterlite/`, then commit and push the `plottery.org` clone.
+
+**Keep Plottery working under Pyodide.** The demo runs this same `src/plottery/`, unpatched, so code there must not assume a desktop kernel:
+- use `IPython.get_ipython()` for the shell (Pyodide's kernel object has no `.shell`);
+- write scratch files under `/tmp` when `in_pyodide` (in JupyterLite the working directory is the user's file browser), as the mypy temp file and cache already do;
+- add Python dependencies only if the demo's Pyodide has them: the script warns when `pyodide-lock.json` lacks a required package or has the wrong version.
+
 ---
 
 The remaining sections below are a technical explanation of Plottery's operation.
@@ -162,6 +183,7 @@ There are roughly three technical parts.
 | `src/plottery/python-type-stubs-main/`            | Our fork of Microsoft's `.pyi` type stubs (matplotlib, numpy, etc.). These determine the arguments in the Properties panel for each MPL call. |
 | `vite.config.js`, `tsconfig.json`, `package.json` | Frontend build + the `npm run` scripts that install/enable the extensions. |
 | `pyproject.toml`, `scripts/release/`              | The `plottery-ui` PyPI package and the scripts that build, check, and publish it (see Releasing to PyPI above). |
+| `scripts/update_jupyterlite.sh`                   | Copies this checkout's Plottery into plottery.org's browser-only JupyterLite demo (see Updating the browser-only demo above). |
 | `requirements.txt`                                | Python deps for development. Only `mypy` is capped, to tested minors (Plottery drives mypy's internal, unstable API). |
 | `src/see.py`                                      | `See(...)` — a dev-only HTML object inspector for poking at values in the notebook. Not part of the product flow. |
 | `src/*.ipynb`, `study_2_*/`, `*.rb`               | Demo notebooks and user-study data/analysis. Not part of the tool. |

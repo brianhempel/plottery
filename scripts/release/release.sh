@@ -38,3 +38,8 @@ version | "$RELEASE/5_publish.sh" --pypi  # answers the type-the-version prompt
 echo
 echo "=== Push main and the tag"
 git -C "$REPO" push origin main "v$(version)"
+
+echo
+echo "Released $(version). To put it in plottery.org's browser-only demo too, run:"
+echo "  scripts/update_jupyterlite.sh --wheel ${DIST#"$REPO/"}/$(basename "$(the_wheel)")"
+echo "then commit and push the plottery.org clone (see DEVELOPING.md, \"Updating the browser-only demo\")."
