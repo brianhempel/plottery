@@ -76,7 +76,7 @@ window.sessionStorage.setItem('in_demo_mode', 'true')
 
 ## Releasing to PyPI
 
-`pip install plottery-ui` installs a wheel holding the `plottery` Python package (with the built frontend in `src/plottery/static/` and the type stubs), plus the built JupyterLab extension, which pip puts in `<env>/share/jupyter/labextensions/plottery_jupyter/` where JupyterLab 4 and Notebook 7 find it. `pyproject.toml` describes the package; the scripts in `scripts/release/` build, check, and publish it, one step each. Only `5_publish.sh` uploads anything, and only when told where.
+`pip install plottery-ui` installs a wheel holding the `plottery` Python package (with the built frontend in `src/plottery/static/` and the type stubs), plus the built JupyterLab extension, which pip puts in `<env>/share/jupyter/labextensions/plottery_jupyter/` where JupyterLab 4 and Notebook 7 find it. `pyproject.toml` describes the package; the scripts in `scripts/release/` build, check, and publish it, one step each (`release.sh` runs them all in a row). Only `5_publish.sh` uploads anything, and only when told where; `release.sh` uploads by calling it.
 
 **One-time setup:** make accounts on [PyPI](https://pypi.org/account/register/) and [TestPyPI](https://test.pypi.org/account/register/) (they're separate), create an API token on each, and put them in `~/.pypirc`:
 
@@ -98,6 +98,8 @@ password = pypi-...
 4. `scripts/release/4_try_in_browser.sh` (or `... notebook`) opens Jupyter from that venv so you can try the UI by hand. This is the only check that the JupyterLab extension actually loads.
 5. `scripts/release/5_publish.sh --testpypi` uploads a practice copy and prints the command to install it from TestPyPI. Try that in a fresh venv on another machine if you can.
 6. `scripts/release/5_publish.sh --pypi` publishes for real. It refuses unless you're on `main` and `dist/` was built from the current commit with nothing uncommitted, asks you to type the version to confirm, then tags the commit `v<version>` locally. Push the tag with `git push origin v<version>`.
+
+**All at once:** `scripts/release/release.sh 0.1.0` runs steps 1, 2, 3 and 6 without stopping to ask: it sets the version and commits the bump, builds, checks, publishes to PyPI (answering the type-the-version prompt for you), then runs `git push origin main v<version>`. It skips the browser check and the TestPyPI upload, and stops at the first failure. Step 6's other checks still apply. If the push is rejected because `main` on GitHub has moved, the release is already on PyPI and tagged, so pull and push again.
 
 PyPI never lets you reuse a version number, even after deleting a release, so a broken upload means bumping the version (step 1) and starting over.
 

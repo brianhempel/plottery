@@ -10,7 +10,7 @@ Quick orientation (details in `DEVELOPING.md`):
 - `src/frontend/` — TypeScript UI, bundled by Vite → `src/plottery/static/plugin.js` + `plottery.css` (entry `attach_plottery()` in `main.ts`). Every `.css` file must be imported by its `.ts` module (`import "./foo.css";`) or it's left out of the bundle.
 - `src/nbextension_plottery/` — browser extension for classic Jupyter Notebook v6.
 - `src/plottery_jupyter/` — browser extension for JupyterLab / Notebook v7.
-- `pyproject.toml`, `scripts/release/` — the `plottery-ui` PyPI package and its build/check/publish scripts (see `DEVELOPING.md`'s "Releasing to PyPI"). Never run `5_publish.sh` yourself.
+- `pyproject.toml`, `scripts/release/` — the `plottery-ui` PyPI package and its build/check/publish scripts (see `DEVELOPING.md`'s "Releasing to PyPI"). Never run `5_publish.sh` or `release.sh` yourself.
 
 ## No Outer-Level const/let in Typescript
 
