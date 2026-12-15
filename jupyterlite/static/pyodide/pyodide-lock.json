@@ -1,0 +1,788 @@
+{
+  "info": {
+    "abi_version": "2026_0",
+    "arch": "wasm32",
+    "platform": "emscripten_5_0_3",
+    "python": "3.14.2"
+  },
+  "packages": {
+    "ast-serialize": {
+      "name": "ast-serialize",
+      "version": "0.13.1",
+      "file_name": "ast_serialize-0.13.1-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "imports": [
+        "ast_serialize"
+      ],
+      "install_dir": "site",
+      "package_type": "package",
+      "depends": [],
+      "sha256": "3e129d44b0cffbea24a7f40117ce49e30993c3d119e584d4817ebd6f87246456"
+    },
+    "asttokens": {
+      "depends": [
+        "six"
+      ],
+      "file_name": "asttokens-3.0.1-py3-none-any.whl",
+      "imports": [
+        "asttokens"
+      ],
+      "install_dir": "site",
+      "name": "asttokens",
+      "package_type": "package",
+      "sha256": "c69b99c67d1871f8f80232ca5d0cb5eafbf7e69a946e7981e8f24b31370e2675",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "3.0.1"
+    },
+    "comm": {
+      "name": "comm",
+      "version": "0.2.3",
+      "file_name": "comm-0.2.3-py3-none-any.whl",
+      "imports": [
+        "comm"
+      ],
+      "install_dir": "site",
+      "package_type": "package",
+      "depends": [],
+      "sha256": "c615d91d75f7f04f095b30d1c1711babd43bdc6419c1be9886a85f2f4e489417"
+    },
+    "contourpy": {
+      "depends": [
+        "numpy"
+      ],
+      "file_name": "contourpy-1.3.3-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "imports": [
+        "contourpy"
+      ],
+      "install_dir": "site",
+      "name": "contourpy",
+      "package_type": "package",
+      "sha256": "0ac15ebf9f820d2d1c3526388aa2818b631cb6c4aae1682efd6b4cc12c1f302c",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "1.3.3"
+    },
+    "cycler": {
+      "depends": [
+        "six"
+      ],
+      "file_name": "cycler-0.12.1-py3-none-any.whl",
+      "imports": [
+        "cycler"
+      ],
+      "install_dir": "site",
+      "name": "cycler",
+      "package_type": "package",
+      "sha256": "8ee450085f15b47f78b034d60059af6a3649e98fa5dde073363437742cc0b4ea",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "0.12.1"
+    },
+    "decorator": {
+      "depends": [],
+      "file_name": "decorator-5.2.1-py3-none-any.whl",
+      "imports": [
+        "decorator"
+      ],
+      "install_dir": "site",
+      "name": "decorator",
+      "package_type": "package",
+      "sha256": "da941fd8a421e3e0d0d8b4efa5ec775d63ba553c7262de9fd40ddabee659f547",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "5.2.1"
+    },
+    "defusedxml": {
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "file_name": "defusedxml-0.7.1-py2.py3-none-any.whl",
+      "imports": [
+        "defusedxml"
+      ],
+      "depends": [],
+      "install_dir": "site",
+      "package_type": "package",
+      "sha256": "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61"
+    },
+    "et-xmlfile": {
+      "name": "et-xmlfile",
+      "version": "2.0.0",
+      "file_name": "et_xmlfile-2.0.0-py3-none-any.whl",
+      "imports": [
+        "et_xmlfile"
+      ],
+      "depends": [],
+      "install_dir": "site",
+      "package_type": "package",
+      "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa"
+    },
+    "executing": {
+      "depends": [],
+      "file_name": "executing-2.2.1-py2.py3-none-any.whl",
+      "imports": [
+        "executing"
+      ],
+      "install_dir": "site",
+      "name": "executing",
+      "package_type": "package",
+      "sha256": "cc5b8219eca44e13f8ca2011d6a8f98d9a57ec75bdcadf1c56e4b779e5f69436",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "2.2.1"
+    },
+    "fonttools": {
+      "depends": [],
+      "file_name": "fonttools-4.62.1-py3-none-any.whl",
+      "imports": [
+        "fontTools"
+      ],
+      "install_dir": "site",
+      "name": "fonttools",
+      "package_type": "package",
+      "sha256": "0d1516e073fd0a8d8e6d9af46417b6a26209a42518024a18f7085e72d2599605",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "4.62.1"
+    },
+    "ipykernel": {
+      "name": "ipykernel",
+      "version": "6.9.2",
+      "file_name": "ipykernel-6.9.2-py3-none-any.whl",
+      "imports": [
+        "ipykernel"
+      ],
+      "install_dir": "site",
+      "package_type": "package",
+      "depends": [
+        "pyodide-kernel"
+      ],
+      "sha256": "dd15ab223bc1568d245c91f949ec7b39f910f5154197a0d3b27a37a2fc45a0d5"
+    },
+    "ipython": {
+      "depends": [
+        "asttokens",
+        "decorator",
+        "executing",
+        "matplotlib-inline",
+        "prompt_toolkit",
+        "pure-eval",
+        "pygments",
+        "six",
+        "stack-data",
+        "traitlets",
+        "wcwidth"
+      ],
+      "file_name": "ipython-9.12.0-py3-none-any.whl",
+      "imports": [
+        "IPython"
+      ],
+      "install_dir": "site",
+      "name": "ipython",
+      "package_type": "package",
+      "sha256": "0ae2295a90e56496d2a25e8c44ea4d5a5cfb891cca8439eb61d06b68ef145d9a",
+      "tool": {},
+      "unvendored_tests": true,
+      "version": "9.12.0"
+    },
+    "jedi": {
+      "depends": [
+        "parso"
+      ],
+      "file_name": "jedi-0.19.2-py2.py3-none-any.whl",
+      "imports": [
+        "jedi"
+      ],
+      "install_dir": "site",
+      "name": "jedi",
+      "package_type": "package",
+      "sha256": "14346bd3f7aabb699b9e1223afdfae706f9a391212659d2cbf74c66c715095b4",
+      "tool": {},
+      "unvendored_tests": true,
+      "version": "0.19.2"
+    },
+    "joblib": {
+      "depends": [],
+      "file_name": "joblib-1.5.3-py3-none-any.whl",
+      "imports": [
+        "joblib"
+      ],
+      "install_dir": "site",
+      "name": "joblib",
+      "package_type": "package",
+      "sha256": "fb2860ff70d0b6b43a3df5e3ce52d3a938ad2fcacd80a3f2f3f37e930843e607",
+      "tool": {},
+      "unvendored_tests": true,
+      "version": "1.5.3"
+    },
+    "kiwisolver": {
+      "depends": [],
+      "file_name": "kiwisolver-1.5.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "imports": [
+        "kiwisolver"
+      ],
+      "install_dir": "site",
+      "name": "kiwisolver",
+      "package_type": "package",
+      "sha256": "47781998156721147c128a3c74547d5703e0e3cc454d8203e629339368308a93",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "1.5.0"
+    },
+    "librt": {
+      "name": "librt",
+      "version": "0.13.0",
+      "file_name": "librt-0.13.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "imports": [
+        "librt"
+      ],
+      "install_dir": "site",
+      "package_type": "package",
+      "depends": [
+        "mypy-extensions"
+      ],
+      "sha256": "9af313c66157a69dc69ea0059a66961692250e0dc95af9c385a48ffb770a0d16"
+    },
+    "matplotlib": {
+      "depends": [
+        "contourpy",
+        "cycler",
+        "fonttools",
+        "kiwisolver",
+        "numpy",
+        "packaging",
+        "pillow",
+        "pyparsing",
+        "python-dateutil",
+        "pytz"
+      ],
+      "file_name": "matplotlib-3.10.8-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "imports": [
+        "pylab",
+        "mpl_toolkits",
+        "matplotlib"
+      ],
+      "install_dir": "site",
+      "name": "matplotlib",
+      "package_type": "package",
+      "sha256": "722857932f8f62eac64f8439af15c94d427f9fb945f9590cd242805c983d2d54",
+      "tool": {},
+      "unvendored_tests": true,
+      "version": "3.10.8"
+    },
+    "matplotlib-inline": {
+      "depends": [
+        "traitlets"
+      ],
+      "file_name": "matplotlib_inline-0.2.1-py3-none-any.whl",
+      "imports": [
+        "matplotlib-inline"
+      ],
+      "install_dir": "site",
+      "name": "matplotlib-inline",
+      "package_type": "package",
+      "sha256": "2b749891f370a4d6830108b2e21d0e1b929685723c419e288def2ea1dc76428e",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "0.2.1"
+    },
+    "micropip": {
+      "depends": [],
+      "file_name": "micropip-0.11.1-py3-none-any.whl",
+      "imports": [
+        "micropip"
+      ],
+      "install_dir": "site",
+      "name": "micropip",
+      "package_type": "package",
+      "sha256": "e2d52886594fd4cd0d0847110a1c34ae0134d3a970eb4496d3b5eb31ee2d8af6",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "0.11.1"
+    },
+    "mypy": {
+      "name": "mypy",
+      "version": "2.3.0",
+      "file_name": "mypy-2.3.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "imports": [
+        "mypy"
+      ],
+      "install_dir": "site",
+      "package_type": "package",
+      "depends": [
+        "librt",
+        "ast-serialize",
+        "typing-extensions",
+        "mypy-extensions",
+        "pathspec"
+      ],
+      "sha256": "944c665d984157cb96a679dfb7a4a81dd1d36b24b9c284b699514e6e626b82d4"
+    },
+    "mypy-extensions": {
+      "name": "mypy-extensions",
+      "version": "1.2.0",
+      "file_name": "mypy_extensions-1.2.0-py3-none-any.whl",
+      "imports": [
+        "mypy_extensions"
+      ],
+      "install_dir": "site",
+      "package_type": "package",
+      "depends": [],
+      "sha256": "993e7a20aa5671eb41a7132cf555af30062da99729601601b9a8382b11cae768"
+    },
+    "numpy": {
+      "depends": [],
+      "file_name": "numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "imports": [
+        "numpy"
+      ],
+      "install_dir": "site",
+      "name": "numpy",
+      "package_type": "package",
+      "sha256": "a292c1f5d7d8a2208cd5e94fc467604c131cabcd2fc14fed6eefde121e7fabdf",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "2.4.6"
+    },
+    "openpyxl": {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "file_name": "openpyxl-3.1.5-py2.py3-none-any.whl",
+      "imports": [
+        "openpyxl"
+      ],
+      "depends": [
+        "et-xmlfile",
+        "defusedxml"
+      ],
+      "install_dir": "site",
+      "package_type": "package",
+      "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2"
+    },
+    "packaging": {
+      "depends": [],
+      "file_name": "packaging-26.1-py3-none-any.whl",
+      "imports": [
+        "packaging"
+      ],
+      "install_dir": "site",
+      "name": "packaging",
+      "package_type": "package",
+      "sha256": "565acbbea54da30348b6d68b6a54373e6f777987db9f1db6966b4b3a5060d303",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "26.1"
+    },
+    "pandas": {
+      "depends": [
+        "numpy",
+        "python-dateutil",
+        "pytz",
+        "openpyxl",
+        "xlrd",
+        "pyarrow"
+      ],
+      "file_name": "pandas-3.0.2-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "imports": [
+        "pandas"
+      ],
+      "install_dir": "site",
+      "name": "pandas",
+      "package_type": "package",
+      "sha256": "45ff57772cc2f366a8582c7d3097cc4e6676342ecd5a3c08184a43462d5a02ae",
+      "tool": {},
+      "unvendored_tests": true,
+      "version": "3.0.2"
+    },
+    "parso": {
+      "depends": [],
+      "file_name": "parso-0.8.6-py2.py3-none-any.whl",
+      "imports": [
+        "parso"
+      ],
+      "install_dir": "site",
+      "name": "parso",
+      "package_type": "package",
+      "sha256": "6a4e296bc54f0e3489ce61ff9f30e9538dc382bdae10fa6413b34000883385d8",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "0.8.6"
+    },
+    "pathspec": {
+      "name": "pathspec",
+      "version": "1.1.0",
+      "file_name": "pathspec-1.1.0-py3-none-any.whl",
+      "imports": [
+        "pathspec"
+      ],
+      "install_dir": "site",
+      "package_type": "package",
+      "depends": [],
+      "sha256": "574b128f7456bd899045ccd142dd446af7e6cfd0072d63ad73fbc55fbb4aaa42"
+    },
+    "patsy": {
+      "depends": [
+        "numpy",
+        "six"
+      ],
+      "file_name": "patsy-1.0.2-py2.py3-none-any.whl",
+      "imports": [
+        "patsy"
+      ],
+      "install_dir": "site",
+      "name": "patsy",
+      "package_type": "package",
+      "sha256": "64e931013dc7c23d2661327531b04c4370605cd439cdee4bb1a55846c5f41771",
+      "tool": {},
+      "unvendored_tests": true,
+      "version": "1.0.2"
+    },
+    "pillow": {
+      "depends": [],
+      "file_name": "pillow-12.2.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "imports": [
+        "PIL"
+      ],
+      "install_dir": "site",
+      "name": "Pillow",
+      "package_type": "package",
+      "sha256": "e29838b7a756e4ee0f27a9cfa9a387ee0dfa2e9dd44be2dd595130b9f9d93ac3",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "12.2.0"
+    },
+    "piplite": {
+      "name": "piplite",
+      "version": "0.8.8",
+      "file_name": "piplite-0.8.8-py3-none-any.whl",
+      "imports": [
+        "piplite"
+      ],
+      "install_dir": "site",
+      "package_type": "package",
+      "depends": [],
+      "sha256": "80fa8a46d1fd782ff2a33c2a150c9d248126917cb0a7579b015b4808d6dd469c"
+    },
+    "plottery-ui": {
+      "name": "plottery-ui",
+      "version": "1.2.1",
+      "file_name": "plottery_ui-1.2.1-py3-none-any.whl",
+      "imports": [
+        "plottery"
+      ],
+      "install_dir": "site",
+      "package_type": "package",
+      "depends": [
+        "mypy",
+        "matplotlib",
+        "shapely",
+        "ipykernel"
+      ],
+      "sha256": "f3f4bdefa4a3bd4f478e3981f1ef8fa7baedb4c57aa7ffd78de2edb74f304be0"
+    },
+    "prompt-toolkit": {
+      "depends": [
+        "wcwidth"
+      ],
+      "file_name": "prompt_toolkit-3.0.52-py3-none-any.whl",
+      "imports": [
+        "prompt_toolkit"
+      ],
+      "install_dir": "site",
+      "name": "prompt_toolkit",
+      "package_type": "package",
+      "sha256": "0ba08e03583dacc94338b608a88ee95e83ef1c9d4ec1403127a06e80d7a01970",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "3.0.52"
+    },
+    "pure-eval": {
+      "depends": [],
+      "file_name": "pure_eval-0.2.3-py3-none-any.whl",
+      "imports": [
+        "pure_eval"
+      ],
+      "install_dir": "site",
+      "name": "pure-eval",
+      "package_type": "package",
+      "sha256": "8a302142ea19084d879dd4b411552eb06cd25b37eaa0d4cc46c45ca49c3d1eea",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "0.2.3"
+    },
+    "pyarrow": {
+      "depends": [
+        "numpy",
+        "pyodide-unix-timezones"
+      ],
+      "file_name": "pyarrow-22.0.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "imports": [
+        "pyarrow"
+      ],
+      "install_dir": "site",
+      "name": "pyarrow",
+      "package_type": "package",
+      "sha256": "e681ddbfaf096dd8c42dd5045342c1f218b853c42c08678c91011baf1f9f2d2d",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "22.0.0"
+    },
+    "pygments": {
+      "depends": [],
+      "file_name": "pygments-2.20.0-py3-none-any.whl",
+      "imports": [
+        "pygments"
+      ],
+      "install_dir": "site",
+      "name": "Pygments",
+      "package_type": "package",
+      "sha256": "6e0fd0e83d3e725a668aa73110112ffe67e59feb4516eeff3a0b8c12a236462f",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "2.20.0"
+    },
+    "pyodide-kernel": {
+      "name": "pyodide-kernel",
+      "version": "0.8.8",
+      "file_name": "pyodide_kernel-0.8.8-py3-none-any.whl",
+      "imports": [
+        "pyodide_kernel"
+      ],
+      "install_dir": "site",
+      "package_type": "package",
+      "depends": [
+        "ipython",
+        "comm"
+      ],
+      "sha256": "e6c119c61a37983dafe62eed11be1513229df4d958ac128968f9b3d1cf4fb643"
+    },
+    "pyodide-unix-timezones": {
+      "depends": [],
+      "file_name": "pyodide_unix_timezones-1.0.0-py3-none-any.whl",
+      "imports": [
+        "unix_timezones"
+      ],
+      "install_dir": "site",
+      "name": "pyodide-unix-timezones",
+      "package_type": "package",
+      "sha256": "0f5eed55b123bdcbbe704d8d0808efb1a086d9924c0e534b8d2d1fb92bf5acf7",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "1.0.0"
+    },
+    "pyparsing": {
+      "depends": [],
+      "file_name": "pyparsing-3.3.2-py3-none-any.whl",
+      "imports": [
+        "pyparsing"
+      ],
+      "install_dir": "site",
+      "name": "pyparsing",
+      "package_type": "package",
+      "sha256": "f0dd8225b5f8e945980b400bd465b4b90cb0498a2eede0d9dbea98372f6110c5",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "3.3.2"
+    },
+    "python-dateutil": {
+      "depends": [
+        "six"
+      ],
+      "file_name": "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+      "imports": [
+        "dateutil"
+      ],
+      "install_dir": "site",
+      "name": "python-dateutil",
+      "package_type": "package",
+      "sha256": "9b13365edf9c188f570baf9c540bbb3029ada2a2dacb9694b3659941693ee9e5",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "2.9.0.post0"
+    },
+    "pytz": {
+      "depends": [],
+      "file_name": "pytz-2026.1.post1-py2.py3-none-any.whl",
+      "imports": [
+        "pytz"
+      ],
+      "install_dir": "site",
+      "name": "pytz",
+      "package_type": "package",
+      "sha256": "b8249d6450146e0b61e6d710dc02ebb35a904796c4c2f97fe87d4ac5872db36a",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "2026.1.post1"
+    },
+    "scikit-learn": {
+      "depends": [
+        "scipy",
+        "joblib",
+        "threadpoolctl"
+      ],
+      "file_name": "scikit_learn-1.8.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "imports": [
+        "sklearn"
+      ],
+      "install_dir": "site",
+      "name": "scikit-learn",
+      "package_type": "package",
+      "sha256": "432f560f54c5283d13e9d7c11dddc8bdf2f15aec326cc1d7314f600786154181",
+      "tool": {},
+      "unvendored_tests": true,
+      "version": "1.8.0"
+    },
+    "scipy": {
+      "depends": [
+        "numpy"
+      ],
+      "file_name": "scipy-1.18.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "imports": [
+        "scipy"
+      ],
+      "install_dir": "site",
+      "name": "scipy",
+      "package_type": "package",
+      "sha256": "17ee329a957863516d1bb6a6aaa0c60576fac027e9cd3d43de27f58b5b599b50",
+      "tool": {},
+      "unvendored_tests": true,
+      "version": "1.18.0"
+    },
+    "shapely": {
+      "depends": [
+        "numpy"
+      ],
+      "file_name": "shapely-2.1.2-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "imports": [
+        "shapely"
+      ],
+      "install_dir": "site",
+      "name": "shapely",
+      "package_type": "package",
+      "sha256": "0c2dec4d6d251e53007db02416d0163e272a161dbb9248d31a841032098e75a3",
+      "tool": {},
+      "unvendored_tests": true,
+      "version": "2.1.2"
+    },
+    "six": {
+      "depends": [],
+      "file_name": "six-1.17.0-py2.py3-none-any.whl",
+      "imports": [
+        "six"
+      ],
+      "install_dir": "site",
+      "name": "six",
+      "package_type": "package",
+      "sha256": "228c50f73aa7addf2c2ccf2979c256802a59ab69cad8152b31b9443cc8140f42",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "1.17.0"
+    },
+    "stack-data": {
+      "depends": [
+        "executing",
+        "asttokens",
+        "pure-eval"
+      ],
+      "file_name": "stack_data-0.6.3-py3-none-any.whl",
+      "imports": [
+        "stack_data"
+      ],
+      "install_dir": "site",
+      "name": "stack-data",
+      "package_type": "package",
+      "sha256": "b28e173d32b19041387f7bd3865b2dec8e100c1237f009f402d3549fecbba864",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "0.6.3"
+    },
+    "statsmodels": {
+      "depends": [
+        "numpy",
+        "scipy",
+        "pandas",
+        "patsy",
+        "packaging"
+      ],
+      "file_name": "statsmodels-0.14.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "imports": [
+        "statsmodels"
+      ],
+      "install_dir": "site",
+      "name": "statsmodels",
+      "package_type": "package",
+      "sha256": "8ee50091810f8ac540a4b94eeba777028cfe8200a78bc5367ea01ad2d6a3a951",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "0.14.6"
+    },
+    "threadpoolctl": {
+      "depends": [],
+      "file_name": "threadpoolctl-3.6.0-py3-none-any.whl",
+      "imports": [
+        "threadpoolctl"
+      ],
+      "install_dir": "site",
+      "name": "threadpoolctl",
+      "package_type": "package",
+      "sha256": "3521783ffb6bf212e03fb67ec1955af206d6ba7ea09ac21f200875077bbbe7c2",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "3.6.0"
+    },
+    "traitlets": {
+      "depends": [],
+      "file_name": "traitlets-5.14.3-py3-none-any.whl",
+      "imports": [
+        "traitlets"
+      ],
+      "install_dir": "site",
+      "name": "traitlets",
+      "package_type": "package",
+      "sha256": "9c58da4647924c8f1bb932c64c8a506b309c47115d97668241ea4734125eb320",
+      "tool": {},
+      "unvendored_tests": true,
+      "version": "5.14.3"
+    },
+    "typing-extensions": {
+      "name": "typing-extensions",
+      "version": "4.15.0",
+      "file_name": "typing_extensions-4.15.0-py3-none-any.whl",
+      "imports": [
+        "typing_extensions"
+      ],
+      "install_dir": "site",
+      "package_type": "package",
+      "depends": [],
+      "sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548"
+    },
+    "wcwidth": {
+      "depends": [],
+      "file_name": "wcwidth-0.6.0-py3-none-any.whl",
+      "imports": [
+        "wcwidth"
+      ],
+      "install_dir": "site",
+      "name": "wcwidth",
+      "package_type": "package",
+      "sha256": "ae04c5081c1920e605e9d8b7dffc368a35d8de9b698468819d52e4994a883b76",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "0.6.0"
+    },
+    "xlrd": {
+      "depends": [],
+      "file_name": "xlrd-2.0.2-py2.py3-none-any.whl",
+      "imports": [
+        "xlrd"
+      ],
+      "install_dir": "site",
+      "name": "xlrd",
+      "package_type": "package",
+      "sha256": "3829769da32d8eeb6299d1e9193b8425a5852cd5714b20848b0e9d305efc1334",
+      "tool": {},
+      "unvendored_tests": false,
+      "version": "2.0.2"
+    }
+  },
+  "tool": {}
+}

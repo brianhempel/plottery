@@ -1,0 +1,29 @@
+{
+  "name": "plottery_jupyter",
+  "version": "1.2.1",
+  "description": "A graphical and AI interface for Matplotlib.",
+  "homepage": "https://github.com/brianhempel/plottery",
+  "license": "MIT",
+  "main": "plottery_jupyter.js",
+  "jupyterlab": {
+    "extension": true,
+    "outputDir": "labextension",
+    "_build": {
+      "load": "static/remoteEntry.c7f4dc74913c2142.js",
+      "extension": "./extension"
+    }
+  },
+  "dependencies": {
+    "@jupyterlab/application": ">=3.6.6",
+    "@codemirror/state": "^6",
+    "@codemirror/view": "^6",
+    "@lumino/widgets": "^2"
+  },
+  "devDependencies": {
+    "@jupyter/builder": "^1.0.0"
+  },
+  "scripts": {
+    "build": "jupyter-builder build --development True .",
+    "build:prod": "jupyter-builder build ."
+  }
+}
