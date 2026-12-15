@@ -544,16 +544,16 @@ plt.show()`
 
           const provenance_is_off_by_n_lines = 0; // Change this if you need to prefix the cell with extra code (we used to but don't now)
 
-          let cell_code_show_replaced = cell_code;
-          for (const target of targets) {
-            const regex = new RegExp(`\\b${target}\\b\\s*\\(`, 'g');
-            cell_code_show_replaced =
-              cell_code_show_replaced.replaceAll(regex, function (_match, index) {
-                const plt_show_lineno_in_cell = cell_code_show_replaced.substr(0, index).split('\n').length; // 1-indexed
-                const notebook_code_as_python_str = JSON.stringify(notebook_code_through_cell);
-                return `plottery.show(globals() | locals(), ${cell_lineno}, ${plt_show_lineno_in_cell}, ${provenance_is_off_by_n_lines}, ${notebook_code_as_python_str},`;;
-              });
-          }
+          // One pass over all the names at once: replacing name by name would also rewrite the
+          // plt.show( inside the notebook code string a previous pass inserted (e.g. when the notebook
+          // has `import matplotlib.pyplot as plt` in two cells, so "plt.show" is a target twice).
+          const regex = new RegExp(targets.map(target => `\\b${target}\\b\\s*\\(`).join('|'), 'g');
+          const cell_code_show_replaced =
+            cell_code.replaceAll(regex, function (_match, index) {
+              const plt_show_lineno_in_cell = cell_code.substr(0, index).split('\n').length; // 1-indexed
+              const notebook_code_as_python_str = JSON.stringify(notebook_code_through_cell);
+              return `plottery.show(globals() | locals(), ${cell_lineno}, ${plt_show_lineno_in_cell}, ${provenance_is_off_by_n_lines}, ${notebook_code_as_python_str},`;
+            });
 
           // Only replace code if the cell is somehow using plt.show()
           if (cell_code_show_replaced.includes('plottery.show(')) {
