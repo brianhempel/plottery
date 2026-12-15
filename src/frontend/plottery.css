@@ -61,6 +61,21 @@
 .plottery-sidebar {
   margin: 10px 0;  /* JS overrides the right margin .plottery-sidebar to keep it on the left */
 }
+/* JupyterLab: tuck the left panel over the output prompt column ("[6]:") so the plot and the
+   Properties panel have room beside it. (Notebooks v6/v7 shift it further, into the page margin,
+   via an inline margin-left set in main.ts) */
+.jp-LabShell .jp-OutputArea-output .plottery-sidebar {
+  margin-left: calc(-1 * var(--jp-cell-prompt-width, 64px) - 16px);
+}
+.jp-LabShell .jp-RenderedHTMLCommon:has(> .plottery_outer) {
+  padding-right: 0; /* the Properties panel brings its own margin; don't add a scrollbar for empty padding */
+}
+@media only screen and (width <= 760px) {
+  /* JupyterLab stacks the prompt above the output here, so there's no prompt column to cover. */
+  .jp-LabShell .jp-OutputArea-output .plottery-sidebar {
+    margin-left: -16px;
+  }
+}
 .plottery-properties-panel {
   margin: 10px;
 }

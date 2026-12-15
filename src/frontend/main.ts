@@ -156,7 +156,8 @@ function attach_plottery(
     // In Notebooks v7, the constant to center it is different.
     set_margin_right_to_width(state.sidebar_el, sidebar_margin_right, 83 + 84 + (make_stuff_nice_for_screenshots || in_demo_mode ? 40 : 0));
   } else {
-    // In JupyterLab, the cell codebox is the full width of the page, so it's not necessary.
+    // In JupyterLab, the cell codebox is the full width of the page, so there's no margin to shift
+    // into; plottery.css instead tucks the sidebar over the output prompt column.
     state.sidebar_el.style.marginRight = `${sidebar_margin_right}px`;
   }
 
