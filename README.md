@@ -9,6 +9,7 @@
 
 
 <video controls style="width:90%"><source src="https://plottery.org/assets/Plottery%20Video%20Figure.mp4" type="video/mp4"></video>
+<a href="https://plottery.org/assets/Plottery%20Video%20Figure.mp4"><img style="display:none" loading="lazy" src="https://plottery.org/assets/video-figure.jpg" alt="Play the five-minute Plottery video figure"></a>
 
 
 
@@ -64,6 +65,7 @@ Click the "New Plot" button in the interface to add the necessary imports and a 
   <source src="https://plottery.org/assets/walkthrough_videos/h264/01-new-plot.mp4" type='video/mp4; codecs="avc1.640032"'>
   <a href="https://plottery.org/assets/walkthrough_videos/h264/01-new-plot.mp4">Watch New Plot</a>
 </video>
+<a href="https://plottery.org/#new-plot"><img style="display:none" loading="lazy" src="https://plottery.org/assets/walkthrough_videos/apng/01-new-plot.png" alt="New Plot"></a>
 
 ### Adding Chart Elements
 
@@ -74,6 +76,7 @@ Click the buttons on the plot to add new chart elements like titles, plotting fu
   <source src="https://plottery.org/assets/walkthrough_videos/h264/02-adding-chart-elements.mp4" type='video/mp4; codecs="avc1.640032"'>
   <a href="https://plottery.org/assets/walkthrough_videos/h264/02-adding-chart-elements.mp4">Watch Adding Chart Elements</a>
 </video>
+<a href="https://plottery.org/#adding-chart-elements"><img style="display:none" loading="lazy" src="https://plottery.org/assets/walkthrough_videos/apng/02-adding-chart-elements.png" alt="Adding Chart Elements"></a>
 
 ### Binding Data
 
@@ -84,6 +87,7 @@ Plottery suggests possible values for function call arguments, so you can quickl
   <source src="https://plottery.org/assets/walkthrough_videos/h264/03-binding-data.mp4" type='video/mp4; codecs="avc1.640032"'>
   <a href="https://plottery.org/assets/walkthrough_videos/h264/03-binding-data.mp4">Watch Binding Data</a>
 </video>
+<a href="https://plottery.org/#binding-data"><img style="display:none" loading="lazy" src="https://plottery.org/assets/walkthrough_videos/apng/03-binding-data.png" alt="Binding Data"></a>
 
 ### Setting Properties
 
@@ -94,6 +98,7 @@ You can quickly set visual properties through the Properties panel. Your code is
   <source src="https://plottery.org/assets/walkthrough_videos/h264/04-setting-properties.mp4" type='video/mp4; codecs="avc1.640032"'>
   <a href="https://plottery.org/assets/walkthrough_videos/h264/04-setting-properties.mp4">Watch Setting Properties</a>
 </video>
+<a href="https://plottery.org/#setting-properties"><img style="display:none" loading="lazy" src="https://plottery.org/assets/walkthrough_videos/apng/04-setting-properties.png" alt="Setting Properties"></a>
 
 ### On-Plot Direct Manipulation
 
@@ -104,6 +109,7 @@ Shapes with `x`, `y`, `width`, `height` or similar argument names can be dragged
   <source src="https://plottery.org/assets/walkthrough_videos/h264/05-direct-manipulation.mp4" type='video/mp4; codecs="avc1.640032"'>
   <a href="https://plottery.org/assets/walkthrough_videos/h264/05-direct-manipulation.mp4">Watch On-Plot Direct Manipulation</a>
 </video>
+<a href="https://plottery.org/#on-plot-direct-manipulation"><img style="display:none" loading="lazy" src="https://plottery.org/assets/walkthrough_videos/apng/05-direct-manipulation.png" alt="On-Plot Direct Manipulation"></a>
 
 ### Reordering or Hiding Layers
 
@@ -114,6 +120,7 @@ Calls may be reordered or hidden (commented out) in the Layers panel.
   <source src="https://plottery.org/assets/walkthrough_videos/h264/06-reordering-or-hiding-layers.mp4" type='video/mp4; codecs="avc1.640032"'>
   <a href="https://plottery.org/assets/walkthrough_videos/h264/06-reordering-or-hiding-layers.mp4">Watch Reordering or Hiding Layers</a>
 </video>
+<a href="https://plottery.org/#reordering-or-hiding-layers"><img style="display:none" loading="lazy" src="https://plottery.org/assets/walkthrough_videos/apng/06-reordering-or-hiding-layers.png" alt="Reordering or Hiding Layers"></a>
 
 ### Linking Properties with a Variable
 
@@ -124,6 +131,7 @@ Select multiple shapes with shift-click to change their properties together. To 
   <source src="https://plottery.org/assets/walkthrough_videos/h264/07-linking-properties.mp4" type='video/mp4; codecs="avc1.640032"'>
   <a href="https://plottery.org/assets/walkthrough_videos/h264/07-linking-properties.mp4">Watch Linking Properties with a Variable</a>
 </video>
+<a href="https://plottery.org/#linking-properties-with-a-variable"><img style="display:none" loading="lazy" src="https://plottery.org/assets/walkthrough_videos/apng/07-linking-properties.png" alt="Linking Properties with a Variable"></a>
 
 ### List Comprehensions
 
@@ -134,6 +142,7 @@ If you want to change item colors or sizes based on your data, Matplotlib will n
   <source src="https://plottery.org/assets/walkthrough_videos/h264/08-list-comprehensions.mp4" type='video/mp4; codecs="avc1.640032"'>
   <a href="https://plottery.org/assets/walkthrough_videos/h264/08-list-comprehensions.mp4">Watch List Comprehensions</a>
 </video>
+<a href="https://plottery.org/#list-comprehensions"><img style="display:none" loading="lazy" src="https://plottery.org/assets/walkthrough_videos/apng/08-list-comprehensions.png" alt="List Comprehensions"></a>
 
 ### AI
 
@@ -144,6 +153,7 @@ Provide an API key and you can use AI. AI results are previewed when you stop ty
   <source src="https://plottery.org/assets/walkthrough_videos/h264/09-ai.mp4" type='video/mp4; codecs="avc1.640032"'>
   <a href="https://plottery.org/assets/walkthrough_videos/h264/09-ai.mp4">Watch AI</a>
 </video>
+<a href="https://plottery.org/#ai"><img style="display:none" loading="lazy" src="https://plottery.org/assets/walkthrough_videos/apng/09-ai.png" alt="AI"></a>
 
 ### Multiple Plots
 
@@ -154,6 +164,7 @@ You can use function calls or for-loops to make multiple plots, and Plottery wil
   <source src="https://plottery.org/assets/walkthrough_videos/h264/10-multiple-plots.mp4" type='video/mp4; codecs="avc1.640032"'>
   <a href="https://plottery.org/assets/walkthrough_videos/h264/10-multiple-plots.mp4">Watch Multiple Plots</a>
 </video>
+<a href="https://plottery.org/#multiple-plots"><img style="display:none" loading="lazy" src="https://plottery.org/assets/walkthrough_videos/apng/10-multiple-plots.png" alt="Multiple Plots"></a>
 
 ### Save as PNG
 
@@ -164,7 +175,10 @@ Save to PNG from the Edit menu. (You can also add `plt.savefig('file.png')` thou
   <source src="https://plottery.org/assets/walkthrough_videos/h264/11-save-as-png.mp4" type='video/mp4; codecs="avc1.640032"'>
   <a href="https://plottery.org/assets/walkthrough_videos/h264/11-save-as-png.mp4">Watch Save as PNG</a>
 </video>
+<a href="https://plottery.org/#save-as-png"><img style="display:none" loading="lazy" src="https://plottery.org/assets/walkthrough_videos/apng/11-save-as-png.png" alt="Save as PNG"></a>
 
+<!-- GitHub omits video blocks, so this keeps the player code out of the rendered README. -->
+<video style="display:none">
 <script>
 (() => {
   if (!window.IntersectionObserver) return;
@@ -237,6 +251,7 @@ Save to PNG from the Edit menu. (You can also add `plt.savefig('file.png')` thou
   });
 })();
 </script>
+</video>
 
 ## Development
 
