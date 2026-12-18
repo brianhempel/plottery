@@ -2,6 +2,8 @@
 
 In Typora, take the main branch's README.md and save to HTML with styles as index.html in the gh-pages branch. Then commit (except for the change to the `<title>`) and push. On my computer, I have two clones of plottery to make this convenient (`plottery` is main and `plottery.org` is gh-pages).
 
+The README.md is a little cluttered because it needs to support both Github, which does not play video, and plottery.org, which does. Github strips the inline `style="display:none"` off the animated PNGs and displays those instead.
+
 ## Updating the browser-only demo (`jupyterlite/`)
 
 To put the current Plottery into the JupyterLite demo, run this from the `plottery` (main) clone:
